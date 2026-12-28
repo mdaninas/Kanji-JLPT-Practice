@@ -2,33 +2,33 @@
   color-scheme: light;
 
   /* Surfaces */
-  --color-bg:           #f3f6f9;
+  --color-bg:           #ffffff;
   --color-paper:        #ffffff;
-  --color-bg-sunken:    #e8edf3;
-  --color-tile:         #f8fafc;
-  --color-overlay:      rgba(16, 26, 40, 0.42);
+  --color-bg-sunken:    #e9e9ee;
+  --color-tile:         #f4f4f7;
+  --color-overlay:      rgba(12, 12, 16, 0.4);
 
   /* Ink scale */
-  --color-ink-50:       #dde4ec;
-  --color-ink-100:      #8593a2;
-  --color-ink-200:      #5a6979;
-  --color-ink-300:      #4e5d6e;
-  --color-ink-500:      #3a495a;
-  --color-ink-900:      #14202e;
+  --color-ink-50:       #e3e3e9;
+  --color-ink-100:      #8b8b96;
+  --color-ink-200:      #62626d;
+  --color-ink-300:      #54545e;
+  --color-ink-500:      #3a3a43;
+  --color-ink-900:      #0f0f13;
 
   /* Accents */
-  --color-accent:       #b93a22;
-  --color-accent-tint:  #fdece7;
-  --color-action:       #c23f26;
-  --color-action-hover: #a5321c;
+  --color-accent:       #2b3fe0;
+  --color-accent-tint:  #e9ecff;
+  --color-action:       #0f0f13;
+  --color-action-hover: #33333d;
   --color-on-action:    #ffffff;
-  --color-success:      #2b6e52;
-  --color-success-tint: #e4f3ec;
-  --color-danger:       #a92c43;
-  --color-danger-tint:  #fbe9ec;
-  --color-warning:      #8f6212;
-  --color-warm:         #8a5316;
-  --color-gold:         #b17a1b;
+  --color-success:      #0b7247;
+  --color-success-tint: #ddf6e8;
+  --color-danger:       #bb2433;
+  --color-danger-tint:  #ffe7e6;
+  --color-warning:      #946200;
+  --color-warm:         #955000;
+  --color-gold:         #c98a00;
 
   /* Semantic */
   --color-text:          var(--color-ink-900);
@@ -36,28 +36,30 @@
   --color-text-faint:    var(--color-ink-100);
   --color-text-body:     var(--color-ink-500);
   --color-border:        var(--color-ink-50);
-  --color-border-strong: #c1ccd8;
-  --color-focus-ring:    #2d5f96;
+  --color-border-strong: #c5c5cf;
+  --color-focus-ring:    #2b3fe0;
 
   /* JLPT swatches */
-  --color-level-n5: #2b6e52;
-  --color-level-n4: #25628f;
-  --color-level-n3: #8a5a12;
-  --color-level-n2: #6b4d94;
-  --color-level-n1: #a8374a;
+  --color-level-n5: #0b7247;
+  --color-level-n4: #0b5fa8;
+  --color-level-n3: #845900;
+  --color-level-n2: #6a3fc4;
+  --color-level-n1: #b83224;
 
-  /* Illustration and text overlay */
-  --hero-paper:  #f5e6cb;
-  --hero-ink:    #172434;
-  --hero-body:   #3d4753;
-  --hero-veil:   rgb(248 235 211 / 0.9);
+  /* Level colour blocks: the same in both themes, always under --on-level ink */
+  --fill-n5: #7be0a3;
+  --fill-n4: #85c8ff;
+  --fill-n3: #ffd05c;
+  --fill-n2: #c9b0ff;
+  --fill-n1: #ff9f91;
+  --on-level: #0f0f13;
 
   /* Stroke order animation — must contrast with --color-paper */
-  --color-stroke-anim: #c23f26;
+  --color-stroke-anim: #2b3fe0;
 
   /* Typography */
-  --font-sans:  "Plus Jakarta Sans", "Noto Sans JP", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-serif: "Noto Serif JP", "Yu Mincho", "Hiragino Mincho ProN", serif;
+  --font-sans:  "Manrope", "Noto Sans JP", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-jp:    "Noto Sans JP", "Yu Gothic UI", "Hiragino Sans", "Hiragino Kaku Gothic ProN", sans-serif;
   --font-mono:  ui-monospace, "JetBrains Mono", monospace;
 
   --text-10: 10px;
@@ -100,9 +102,9 @@
   --gutter-mobile:  16px;
 
   --radius-small:   8px;
-  --radius-control: 12px;
-  --radius-card:    18px;
-  --radius-panel:   28px;
+  --radius-control: 14px;
+  --radius-card:    22px;
+  --radius-panel:   32px;
   --radius-pill:    9999px;
 
   /* Borders */
@@ -110,9 +112,9 @@
   --border-strong:   1.5px;
   --border-bold:     2px;
 
-  --shadow-card:        0 1px 2px rgba(20, 38, 60, 0.05), 0 12px 32px -12px rgba(20, 38, 60, 0.1);
-  --shadow-card-raised: 0 2px 4px rgba(20, 38, 60, 0.05), 0 16px 32px -12px rgba(20, 38, 60, 0.22);
-  --shadow-modal:       0 32px 80px -16px rgba(14, 26, 42, 0.38);
+  --shadow-card:        none;
+  --shadow-card-raised: 0 18px 36px -16px rgba(15, 15, 19, 0.28);
+  --shadow-modal:       0 40px 100px -20px rgba(15, 15, 19, 0.4);
 
   /* Motion */
   --duration-instant: 80ms;
@@ -134,50 +136,46 @@
 [data-theme="dark"] {
   color-scheme: dark;
 
-  --color-bg:           #0d141d;
-  --color-paper:        #141d29;
-  --color-bg-sunken:    #1e2a39;
-  --color-tile:         #182331;
-  --color-overlay:      rgba(4, 8, 14, 0.68);
+  --color-bg:           #0b0b0e;
+  --color-paper:        #131317;
+  --color-bg-sunken:    #26262d;
+  --color-tile:         #1a1a20;
+  --color-overlay:      rgba(0, 0, 0, 0.66);
 
-  --color-ink-50:       #263445;
-  --color-ink-100:      #6f8195;
-  --color-ink-200:      #98a8b9;
-  --color-ink-300:      #a9b8c8;
-  --color-ink-500:      #c7d2de;
-  --color-ink-900:      #eef3f8;
-  --color-border-strong: #3b4d63;
-  --color-focus-ring:   #8cc4ee;
+  --color-ink-50:       #2c2c34;
+  --color-ink-100:      #777783;
+  --color-ink-200:      #a0a0ac;
+  --color-ink-300:      #b2b2bd;
+  --color-ink-500:      #d2d2da;
+  --color-ink-900:      #f7f7fa;
+  --color-border-strong: #474752;
+  --color-focus-ring:   #a3aeff;
 
-  --color-accent:       #ff947b;
-  --color-accent-tint:  #38242a;
-  --color-action:       #f2694c;
-  --color-action-hover: #ff8268;
-  --color-on-action:    #1d0a05;
-  --color-success:      #7fd0a8;
-  --color-success-tint: #17332c;
-  --color-danger:       #ff9aa9;
-  --color-danger-tint:  #3b2029;
-  --color-warning:      #e6b768;
-  --color-warm:         #ecb27c;
-  --color-gold:         #e9ba63;
+  --color-accent:       #a3aeff;
+  --color-accent-tint:  #23264a;
+  --color-action:       #f7f7fa;
+  --color-action-hover: #d6d6de;
+  --color-on-action:    #0f0f13;
+  --color-success:      #7be0a3;
+  --color-success-tint: #14321f;
+  --color-danger:       #ff9a8f;
+  --color-danger-tint:  #3d1c1c;
+  --color-warning:      #ffd05c;
+  --color-warm:         #ffbe85;
+  --color-gold:         #ffd05c;
 
-  --color-level-n5: #86d3ae;
-  --color-level-n4: #8cc4ee;
-  --color-level-n3: #ecbd74;
-  --color-level-n2: #c9aef0;
-  --color-level-n1: #ff9fab;
+  --color-level-n5: #7be0a3;
+  --color-level-n4: #85c8ff;
+  --color-level-n3: #ffd05c;
+  --color-level-n2: #c9b0ff;
+  --color-level-n1: #ff9f91;
 
-  --hero-paper:  #121c29;
-  --hero-ink:    #f3f7fb;
-  --hero-body:   #c7d2de;
-  --hero-veil:   rgb(13 20 29 / 0.94);
 
-  /* Stroke order: brighter vermilion so it reads on dark paper */
-  --color-stroke-anim: #ff947b;
+  /* Stroke order: lighter blue so it reads on dark paper */
+  --color-stroke-anim: #a3aeff;
 
   /* Shadows — softer on dark; modal still gets a real one for depth */
-  --shadow-card:        0 1px 0 rgba(0, 0, 0, 0.3), 0 12px 32px -12px rgba(0, 0, 0, 0.45);
-  --shadow-card-raised: 0 16px 36px -12px rgba(0, 0, 0, 0.7);
+  --shadow-card:        none;
+  --shadow-card-raised: 0 18px 36px -16px rgba(0, 0, 0, 0.8);
   --shadow-modal:       0 32px 80px -16px rgba(0, 0, 0, 0.8);
 }

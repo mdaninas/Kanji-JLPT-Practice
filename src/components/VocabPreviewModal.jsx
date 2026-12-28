@@ -35,7 +35,7 @@ export function VocabPreviewModal({ t, previewKanji, onClose }) {
         </div>
 
         <div className="previewHero">
-          <span className="previewGlyph">{previewKanji.character}</span>
+          <span className={`previewGlyph level-${previewKanji.jlpt}`}>{previewKanji.character}</span>
           <div>
             <h3>{previewKanji.meanings.slice(0, 3).join(', ') || t('fallbackMeaning')}</h3>
             <ReadingLines kanji={previewKanji} maxReadings={6} />

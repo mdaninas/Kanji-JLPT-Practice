@@ -103,7 +103,7 @@ export function FlashcardMode({ t, studySet, onClose, onRecordResult }) {
         ) : (
           <div
             ref={cardRef}
-            className={`flashcard ${flipped ? 'flipped' : ''}`}
+            className={`flashcard level-${current.jlpt} ${flipped ? 'flipped' : ''}`}
             onClick={() => setFlipped((f) => !f)}
             role="button"
             tabIndex={0}

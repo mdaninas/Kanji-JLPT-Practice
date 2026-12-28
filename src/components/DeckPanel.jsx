@@ -83,7 +83,7 @@ export function DeckPanel({
       ) : (
         <div className="deckList">
           {selectedStudySet.map((kanji) => (
-            <article className="deckCard" key={kanji.character}>
+            <article className={`deckCard level-${kanji.jlpt}`} key={kanji.character}>
               <button
                 type="button"
                 className="removeDeckButton"

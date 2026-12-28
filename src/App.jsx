@@ -32,6 +32,7 @@ import { FlashcardMode } from './components/FlashcardMode.jsx';
 import { Icon } from './components/Icon.jsx';
 import { KanjiBreakdown } from './components/KanjiBreakdown.jsx';
 import { KanjiShelf } from './components/KanjiShelf.jsx';
+import { KanjiSpotlight } from './components/KanjiSpotlight.jsx';
 import { QuizModal } from './components/QuizModal.jsx';
 import { VocabPreviewModal } from './components/VocabPreviewModal.jsx';
 import { StatsDashboard } from './components/StatsDashboard.jsx';
@@ -332,6 +333,15 @@ export default function App() {
               <Icon name="arrowDown" size={17} />
             </a>
           </div>
+          <KanjiSpotlight
+            t={t}
+            language={language}
+            kanjiList={currentKanji}
+            selectedSet={selectedSet}
+            canPickMore={canPickMore}
+            onToggleKanji={toggleKanji}
+            onOpenStrokeOrder={setStrokeOrderKanji}
+          />
         </section>
 
         <div className="questBoard">

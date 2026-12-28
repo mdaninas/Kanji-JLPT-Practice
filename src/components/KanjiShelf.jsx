@@ -118,14 +118,14 @@ export function KanjiShelf({
     return (
       <button
         type="button"
-        className={`kanjiTile${isSelected ? ' selected' : ''}`}
+        className={`kanjiTile level-${kanji.jlpt}${isSelected ? ' selected' : ''}`}
         key={kanji.character}
         onClick={() => onToggleKanji(kanji.character)}
         disabled={isDisabled}
         aria-pressed={isSelected}
       >
         <span className="tileTop">
-          <span className={`tileLevel level-${kanji.jlpt}`}>
+          <span className="tileLevel">
             {LEVEL_LABEL_BY_VALUE[kanji.jlpt]}
           </span>
           <span className="tileState">
@@ -213,15 +213,21 @@ export function KanjiShelf({
       </div>
 
       <div className="shelfLevels">
-        <span id="level-filter-label">{t('levelTitle')}</span>
-        <div className="levelButtons" role="group" aria-labelledby="level-filter-label">
-          <button type="button" onClick={onClearLevels} aria-pressed={selectedLevels.length === 0}>
+        <span id="level-filter-label" className="visuallyHidden">{t('levelTitle')}</span>
+        <div className="levelBlocks" role="group" aria-labelledby="level-filter-label">
+          <button
+            type="button"
+            className="allLevels"
+            onClick={onClearLevels}
+            aria-pressed={selectedLevels.length === 0}
+          >
             {t('allLevelsFilter')}
           </button>
           {LEVELS.map((level) => (
             <button
               type="button"
               key={level.value}
+              className={`level-${level.value}${selectedLevels.length === 0 || selectedLevels.includes(level.value) ? ' active' : ''}`}
               onClick={() => onToggleLevel(level.value)}
               aria-pressed={selectedLevels.includes(level.value)}
             >
