@@ -153,6 +153,8 @@ The project code is released under the [MIT License](LICENSE).
 
 The Simplified Chinese meanings use JMdict and KANJIDIC2 translations from Tomoshi (Y1Z). The Chinese data is distributed under CC BY-SA 4.0. [Source, license, and update instructions](public/chinese-data-notice.txt)
 
+The extra readings in `server/knownReadings.js` come from JMdict, © the Electronic Dictionary Research and Development Group, under [CC BY-SA 4.0](https://www.edrdg.org/edrdg/licence.html).
+
 Tagalog and Vietnamese meanings are generated from the English study data with Argos Translate and include manually reviewed corrections. [Sources, license, and regeneration instructions](public/tagalog-vietnamese-data-notice.txt)
 
 ## Author

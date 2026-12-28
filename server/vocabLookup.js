@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { DEFAULT_LANGUAGE, LANGUAGES, normalizeLanguage } from '../src/languages.js';
+import { EXTRA_READINGS } from './knownReadings.js';
 import { parseCsvLine } from '../src/utils/csv.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -55,9 +56,13 @@ export function resolveVocabEntry(word, reading, language = DEFAULT_LANGUAGE) {
     || null;
 }
 
-/** Every reading the dataset lists for a word, such as にほん and にっぽん for 日本. */
+/** Every reading we know is correct for a word, such as にほん and にっぽん for 日本. */
 export function getKnownReadings(word) {
-  return languageIndexes.get(DEFAULT_LANGUAGE).readingsByWord.get(word) || new Set();
+  const extra = Object.hasOwn(EXTRA_READINGS, word) ? EXTRA_READINGS[word].split(' ') : [];
+  return new Set([
+    ...(languageIndexes.get(DEFAULT_LANGUAGE).readingsByWord.get(word) || []),
+    ...extra,
+  ]);
 }
 
 export function sanitizeDeckWithServerData(deck, language = 'id') {

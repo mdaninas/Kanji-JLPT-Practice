@@ -52,6 +52,17 @@ describe('generated quiz content', () => {
     });
   });
 
+  it.each([
+    ['明日', 'あした', '日', 'みょうにち'],
+    ['大人', 'おとな', '人', 'だいにん'],
+    ['一日', 'いちにち', '日', 'ついたち'],
+  ])('drops the other reading of %s that Claude did not declare', async (word, reading, kanji, other) => {
+    reply([{ target_vocab: word, distractors: [other, 'あいう', 'かきく', 'さしす'] }]);
+    const { questions } = await generateKanjiReadingQuiz({ deck: [{ kanji, vocab: [{ word, reading }] }], questionCount: 1 });
+    expect(Object.values(questions[0].choices)).toContain(reading);
+    expect(Object.values(questions[0].choices)).not.toContain(other);
+  });
+
   it('keeps a natural sentence that uses only the target word', async () => {
     reply([{ target_vocab: '水', sentence_before: 'つめたい', sentence_after: 'をのみます。', sentence_translation: 'Minum air dingin.', distractors: ['みす', 'みつ', 'もず'] }]);
     const { questions } = await generateKanjiReadingQuiz({ deck: [deck[1]], questionCount: 1 });

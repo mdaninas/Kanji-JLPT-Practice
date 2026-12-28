@@ -473,7 +473,7 @@ Sentence context rules:
 Distractor rules:
 - Wrong choices must be plausible Japanese readings written in hiragana.
 - Wrong choices must not equal the correct reading.
-- First list in other_valid_readings every other reading that is also correct for the target word in any context, such as にっぽん for 日本 or ついたち for 一日. Use an empty array when there is none.
+- First list in other_valid_readings every other reading that is also correct for the target word in any context, including formal, old, and rare readings, such as にっぽん for 日本, みょうにち for 明日, だいにん for 大人, or ついたち for 一日. Use an empty array when there is none.
 - Wrong choices must never be one of those readings. A learner who knows Japanese must see exactly one correct choice.
 - Wrong choices should be based on:
   1. Mixing kunyomi and onyomi from the provided kanji data.
