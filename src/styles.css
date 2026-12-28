@@ -774,6 +774,34 @@ h4 {
   border-radius: var(--radius-control);
 }
 
+.loadingQuizPanel p {
+  color: var(--color-text-muted);
+  font-size: var(--text-12);
+}
+
+.quizNotice {
+  position: fixed;
+  right: var(--space-5);
+  bottom: calc(var(--space-5) + env(safe-area-inset-bottom, 0px));
+  z-index: var(--z-overlay);
+  display: flex;
+  gap: var(--space-3);
+  align-items: center;
+  max-width: calc(100vw - 2 * var(--space-5));
+  padding: var(--space-3) var(--space-4);
+  border: var(--border-hairline) solid var(--color-border);
+  border-top: 4px solid var(--indigo);
+  border-radius: var(--radius-card);
+  background: var(--color-paper);
+  color: var(--color-text);
+  box-shadow: var(--shadow-card-raised);
+}
+
+.quizNotice .loadingSpinner,
+.quizNotice button {
+  flex-shrink: 0;
+}
+
 .loadingSpinner {
   width: 18px;
   height: 18px;

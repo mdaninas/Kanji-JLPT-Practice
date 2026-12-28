@@ -35,7 +35,7 @@ import { KanjiBreakdown } from './components/KanjiBreakdown.jsx';
 import { KanjiHistory } from './components/KanjiHistory.jsx';
 import { KanjiShelf } from './components/KanjiShelf.jsx';
 import { KanjiSpotlight } from './components/KanjiSpotlight.jsx';
-import { QuizModal } from './components/QuizModal.jsx';
+import { QuizSession } from './components/QuizSession.jsx';
 import { VocabPreviewModal } from './components/VocabPreviewModal.jsx';
 import { StatsDashboard } from './components/StatsDashboard.jsx';
 import { StrokeOrder } from './components/StrokeOrder.jsx';
@@ -420,23 +420,22 @@ export default function App() {
         )}
       </footer>
 
-      {isVocabModalOpen && (
-        <QuizModal
-          t={t}
-          language={language}
-          selectedStudySet={selectedStudySet}
-          selectedKanji={selectedKanji}
-          isVocabLoading={isVocabLoading}
-          preferredVocabLevels={preferredVocabLevels}
-          onPreferredVocabLevelsChange={setPreferredVocabLevels}
-          quizModel={quizModel}
-          onQuizModelChange={setQuizModel}
-          onClose={() => withViewTransition(() => setIsVocabModalOpen(false))}
-          onRecordQuizResults={recordQuizResults}
-          onRecordSession={recordSession}
-          quizCache={quizCache}
-        />
-      )}
+      <QuizSession
+        isOpen={isVocabModalOpen}
+        onOpen={openQuizSetup}
+        onClose={() => withViewTransition(() => setIsVocabModalOpen(false))}
+        t={t}
+        language={language}
+        selectedStudySet={selectedStudySet}
+        isVocabLoading={isVocabLoading}
+        preferredVocabLevels={preferredVocabLevels}
+        onPreferredVocabLevelsChange={setPreferredVocabLevels}
+        quizModel={quizModel}
+        onQuizModelChange={setQuizModel}
+        onRecordQuizResults={recordQuizResults}
+        onRecordSession={recordSession}
+        quizCache={quizCache}
+      />
 
       {isStatsOpen && (
         <StatsDashboard

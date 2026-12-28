@@ -247,7 +247,7 @@ export function toLlmKanjiItem(kanji, vocabItems) {
   };
 }
 
-export function buildQuizPayload({ selectedStudySet, randomVocabDeck, selectedKanji }) {
+export function buildQuizPayload({ selectedStudySet, randomVocabDeck }) {
   const selectedByCharacter = new Map(
     selectedStudySet.map((kanji) => [kanji.character, kanji]),
   );

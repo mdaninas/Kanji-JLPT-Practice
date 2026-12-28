@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from 'react';
 import { DEFAULT_QUIZ_MODELS, LEVEL_LABEL_BY_VALUE, QUIZ_MODELS } from '../constants.js';
 import { countPayloadVocab, isValidQuizCandidate } from '../utils.js';
 import { useFocusTrap } from '../hooks/useFocusTrap.js';
-import { useQuizState } from '../hooks/useQuizState.js';
 import { Icon } from './Icon.jsx';
 import { QuizQuestion } from './quiz/QuizQuestion.jsx';
 import { QuizLoading } from './quiz/QuizLoading.jsx';
@@ -16,17 +15,12 @@ const KEY_MAP = { a: 'A', b: 'B', c: 'C', d: 'D', '1': 'A', '2': 'B', '3': 'C', 
 export function QuizModal({
   t,
   language,
+  quiz,
   selectedStudySet,
-  selectedKanji,
   isVocabLoading,
-  preferredVocabLevels,
-  onPreferredVocabLevelsChange,
   quizModel,
   onQuizModelChange,
   onClose,
-  onRecordQuizResults,
-  onRecordSession,
-  quizCache,
 }) {
   const {
     randomVocabDeck,
@@ -48,21 +42,19 @@ export function QuizModal({
     startReviewMode,
     handleAnswer,
     handleNext,
-  } = useQuizState({
-    t,
-    language,
-    selectedStudySet,
-    selectedKanji,
-    preferredVocabLevels,
-    onPreferredVocabLevelsChange,
-    quizModel,
-    onRecordQuizResults,
-    onRecordSession,
-    quizCache,
-  });
+  } = quiz;
 
   const contentRef = useRef(null);
   const modalRef = useFocusTrap(true, { initialFocusRef: contentRef });
+  const quizPanelRef = useRef(null);
+
+  // The questions sit below the word list, so bring them into view once they exist
+  useEffect(() => {
+    if (!readingQuiz || isReviewMode) return;
+    const resumed = activeQuestionIndex > 0 && document.getElementById(`q-${activeQuestion?.id}`);
+    (resumed || quizPanelRef.current)?.scrollIntoView({ block: 'start' });
+  }, [readingQuiz, isReviewMode]);
+
   const [availableModels, setAvailableModels] = useState(DEFAULT_QUIZ_MODELS);
 
   useEffect(() => {
@@ -149,6 +141,7 @@ export function QuizModal({
           randomVocabDeck={randomVocabDeck}
           selectedStudySet={selectedStudySet}
           isVocabLoading={isVocabLoading}
+          isQuizLoading={isQuizLoading}
           quizModel={quizModel}
           availableModels={availableModels}
           onQuizModelChange={onQuizModelChange}
@@ -177,7 +170,7 @@ export function QuizModal({
             <QuizVocabDeck t={t} randomVocabDeck={randomVocabDeck} isVocabLoading={isVocabLoading} />
 
             {readingQuiz && (
-              <section className="quizPanel" aria-labelledby="quiz-title">
+              <section ref={quizPanelRef} className="quizPanel" aria-labelledby="quiz-title">
                 <QuizProgressBar
                   t={t}
                   title={readingQuiz.quiz_title}

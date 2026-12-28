@@ -131,7 +131,6 @@ describe('buildQuizPayload', () => {
     const payload = buildQuizPayload({
       selectedStudySet: studySet,
       randomVocabDeck,
-      selectedKanji: ['日'],
     });
 
     expect(payload[0].vocab.map((item) => item.word)).toEqual(['日本', '毎日']);

@@ -1399,6 +1399,18 @@
     background: var(--indigo);
   }
 
+  /* Clear of the 74px bottom navigation */
+  .quizNotice {
+    right: 12px;
+    left: 12px;
+    bottom: calc(86px + env(safe-area-inset-bottom));
+    max-width: none;
+  }
+
+  .quizNotice strong {
+    margin-right: auto;
+  }
+
   .topNavItem {
     flex: 1 1 0;
     gap: 2px;

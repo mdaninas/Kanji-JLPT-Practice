@@ -12,11 +12,12 @@ import {
   sampleItems,
 } from '../utils.js';
 
+/** Owns one quiz from vocabulary draw to answers, so it outlives the dialog that shows it. */
 export function useQuizState({
+  isOpen,
   t,
   language,
   selectedStudySet,
-  selectedKanji,
   preferredVocabLevels,
   onPreferredVocabLevelsChange,
   quizModel,
@@ -34,6 +35,9 @@ export function useQuizState({
   const [isFromCache, setIsFromCache] = useState(false);
   const [allQuestions, setAllQuestions] = useState([]);
   const [isReviewMode, setIsReviewMode] = useState(false);
+  const [hasNews, setHasNews] = useState(false);
+  // The kanji and language the deck was drawn for; the page can change while a quiz is generating
+  const [deckSource, setDeckSource] = useState({ studySet: [], key: '' });
   const recordedRef = useRef(false);
   const abortRef = useRef(null);
   const unmountedRef = useRef(false);
@@ -48,7 +52,31 @@ export function useQuizState({
 
   const questions = readingQuiz?.questions || [];
   const activeQuestion = questions[activeQuestionIndex] || null;
+  const currentKey = [language, ...selectedStudySet.map((kanji) => kanji.character)].join('|');
   const allAnswered = questions.length > 0 && questions.every((q) => quizAnswers[q.id]);
+
+  // Opening the dialog is how a finished or failed quiz gets noticed
+  useEffect(() => {
+    if (isOpen && hasNews) setHasNews(false);
+  }, [isOpen, hasNews]);
+
+  // A closed quiz for another selection is stale, unless it is still pending or unseen
+  const isStale =
+    !isOpen && !isQuizLoading && !hasNews
+    && randomVocabDeck.length > 0 && deckSource.key !== currentKey;
+  useEffect(() => {
+    if (!isStale) return;
+    setRandomVocabDeck([]);
+    clearQuiz();
+  }, [isStale]);
+
+  function clearQuiz() {
+    setReadingQuiz(null);
+    setQuizAnswers({});
+    setQuizError('');
+    setActiveQuestionIndex(0);
+    setIsReviewMode(false);
+  }
 
   function togglePreferredVocabLevel(level) {
     setPreferredVocabLevelsLocal((current) => {
@@ -59,6 +87,7 @@ export function useQuizState({
       return next;
     });
     setRandomVocabDeck([]);
+    clearQuiz();
   }
 
   function pickRandomVocabForKanji(vocabOptions) {
@@ -74,10 +103,8 @@ export function useQuizState({
   }
 
   function generateRandomVocabDeck() {
-    setReadingQuiz(null);
-    setQuizAnswers({});
-    setQuizError('');
-    setActiveQuestionIndex(0);
+    clearQuiz();
+    setDeckSource({ studySet: selectedStudySet, key: currentKey });
     // Draw each word once, so words shared by two kanji don't shrink the quiz
     const drawnWords = new Set();
     setRandomVocabDeck(
@@ -96,15 +123,15 @@ export function useQuizState({
   }
 
   async function generateReadingQuiz() {
-    const quizPayload = buildQuizPayload({ selectedStudySet, randomVocabDeck, selectedKanji });
+    const quizPayload = buildQuizPayload({
+      selectedStudySet: deckSource.studySet,
+      randomVocabDeck,
+    });
     const questionCount = Math.min(10, countPayloadVocab(quizPayload));
 
+    clearQuiz();
     setIsQuizLoading(true);
-    setQuizError('');
-    setReadingQuiz(null);
-    setQuizAnswers({});
-    setActiveQuestionIndex(0);
-    setIsReviewMode(false);
+    setHasNews(false);
     setIsFromCache(false);
     recordedRef.current = false;
 
@@ -174,7 +201,10 @@ export function useQuizState({
       );
     } finally {
       clearTimeout(timeoutId);
-      if (!unmountedRef.current) setIsQuizLoading(false);
+      if (!unmountedRef.current) {
+        setIsQuizLoading(false);
+        setHasNews(true);
+      }
     }
   }
 
@@ -216,6 +246,8 @@ export function useQuizState({
     randomVocabDeck,
     readingQuiz,
     isQuizLoading,
+    hasNews,
+    dismissNews: () => setHasNews(false),
     quizError,
     quizAnswers,
     activeQuestionIndex,

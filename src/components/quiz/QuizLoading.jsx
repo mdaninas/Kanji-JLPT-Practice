@@ -2,7 +2,10 @@ export function QuizLoading({ t }) {
   return (
     <div className="loadingQuizPanel" role="status" aria-live="polite">
       <span className="loadingSpinner" />
-      <strong>{t('generatingQuiz')}</strong>
+      <div>
+        <strong>{t('generatingQuiz')}</strong>
+        <p>{t('quizCloseHint')}</p>
+      </div>
     </div>
   );
 }

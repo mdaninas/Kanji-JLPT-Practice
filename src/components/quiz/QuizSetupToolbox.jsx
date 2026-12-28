@@ -7,6 +7,7 @@ export function QuizSetupToolbox({
   randomVocabDeck,
   selectedStudySet,
   isVocabLoading,
+  isQuizLoading,
   quizModel,
   availableModels = QUIZ_MODELS,
   onQuizModelChange,
@@ -23,6 +24,7 @@ export function QuizSetupToolbox({
               type="button"
               key={level.value}
               onClick={() => onToggleLevel(level.value)}
+              disabled={isQuizLoading}
               aria-pressed={preferredVocabLevelsLocal.includes(level.value)}
             >
               {level.label}
@@ -54,7 +56,7 @@ export function QuizSetupToolbox({
         type="button"
         className="primaryButton modalGenerateButton"
         onClick={onGenerate}
-        disabled={selectedStudySet.length === 0 || isVocabLoading}
+        disabled={selectedStudySet.length === 0 || isVocabLoading || isQuizLoading}
       >
         {randomVocabDeck.length > 0 ? t('regenerateVocab') : t('generateVocab')}
       </button>
