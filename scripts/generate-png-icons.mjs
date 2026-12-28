@@ -7,7 +7,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const publicDir = path.join(__dirname, '..', 'public');
 const svg = await readFile(path.join(publicDir, 'icon.svg'), 'utf8');
 const artwork = Buffer.from(svg);
-const background = '#f9efdc';
+const background = '#101f3d';
 
 async function writePng(size, fileName, padding = 0) {
   const artworkSize = size - 2 * padding;

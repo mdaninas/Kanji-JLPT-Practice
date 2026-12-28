@@ -17,7 +17,7 @@ export function KanjiSpotlight({
   // Same kanji all day, until the learner asks for another one
   const [position, setPosition] = useState(() => Math.floor(Date.now() / DAY_MS) * 37);
   const kanji = kanjiList[position % kanjiList.length];
-  if (!kanji) return <div className="spotlight" aria-hidden="true" />;
+  if (!kanji) return <div className="spotlight hangingScroll" aria-hidden="true" />;
 
   const isSelected = selectedSet.has(kanji.character);
   const pickLabel = t(isSelected ? 'removeKanjiLabel' : 'addKanjiLabel', { kanji: kanji.character });
@@ -31,7 +31,7 @@ export function KanjiSpotlight({
   }
 
   return (
-    <section className={`spotlight level-${kanji.jlpt}`} aria-label={t('spotlightLabel')}>
+    <section className={`spotlight hangingScroll level-${kanji.jlpt}`} aria-label={t('spotlightLabel')}>
       <span className="spotlightGlyph" key={kanji.character} lang="ja">{kanji.character}</span>
       <div className="spotlightInfo" key={`info-${kanji.character}`}>
         <small>{t('spotlightLabel')} · {LEVEL_LABEL_BY_VALUE[kanji.jlpt]}</small>

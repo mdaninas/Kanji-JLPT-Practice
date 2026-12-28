@@ -252,7 +252,7 @@ export function KanjiShelf({
         </label>
       </div>
       <a className="mobileDeckLink" href="#studyDeck">
-        <Icon name="cards" size={16} />
+        <Icon name="fan" size={16} />
         {t('deckTitle')} ({selectedSet.size})
         <Icon name="arrowDown" size={14} />
       </a>

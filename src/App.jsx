@@ -30,7 +30,9 @@ import { withViewTransition } from './viewTransition.js';
 import { DeckPanel } from './components/DeckPanel.jsx';
 import { FlashcardMode } from './components/FlashcardMode.jsx';
 import { Icon } from './components/Icon.jsx';
+import { HeroScene } from './components/HeroScene.jsx';
 import { KanjiBreakdown } from './components/KanjiBreakdown.jsx';
+import { KanjiHistory } from './components/KanjiHistory.jsx';
 import { KanjiShelf } from './components/KanjiShelf.jsx';
 import { KanjiSpotlight } from './components/KanjiSpotlight.jsx';
 import { QuizModal } from './components/QuizModal.jsx';
@@ -268,7 +270,7 @@ export default function App() {
           </a>
           <nav className="topNav" aria-label={t('primaryNav')}>
             <a className="topNavItem collectionNav" href="#kanjiShelfSection">
-              <Icon name="grid" size={16} />
+              <Icon name="torii" size={24} />
               {t('collectionNav')}
             </a>
             <button
@@ -278,7 +280,7 @@ export default function App() {
               disabled={selectedStudySet.length === 0}
               title={selectedStudySet.length === 0 ? t('flashcardNeedsSet') : undefined}
             >
-              <Icon name="cards" size={16} />
+              <Icon name="fan" size={24} />
               {t('flashcards')}
             </button>
             <button
@@ -288,11 +290,11 @@ export default function App() {
               disabled={!canOpenVocabPicker}
               title={selectedStudySet.length === 0 ? t('quizNeedsSet') : undefined}
             >
-              <Icon name="quiz" size={16} />
+              <Icon name="brush" size={24} />
               {t('quizNav')}
             </button>
             <button type="button" className="topNavItem" onClick={() => setIsStatsOpen(true)}>
-              <Icon name="chart" size={16} />
+              <Icon name="fuji" size={24} />
               {t('statsButton')}
             </button>
           </nav>
@@ -317,15 +319,16 @@ export default function App() {
               aria-pressed={theme === 'dark'}
               title={themeLabel}
             >
-              <Icon name={theme === 'dark' ? 'sun' : 'moon'} />
+              <Icon name="lantern" size={22} />
             </button>
           </div>
         </div>
       </header>
 
-      <main className="appShell studyPage" id="study-home">
+      <main className="studyPage" id="study-home">
         <section className="studyHero" aria-labelledby="study-title">
-          <div className="heroContent">
+          <HeroScene />
+          <div className="heroContent appShell">
             <h1 id="study-title">{t('heroTitle')} <span>{t('heroSubject')}</span></h1>
             <p>{t('subtitle')}</p>
             <a className="primaryButton heroLink" href="#kanjiShelfSection">
@@ -333,18 +336,9 @@ export default function App() {
               <Icon name="arrowDown" size={17} />
             </a>
           </div>
-          <KanjiSpotlight
-            t={t}
-            language={language}
-            kanjiList={currentKanji}
-            selectedSet={selectedSet}
-            canPickMore={canPickMore}
-            onToggleKanji={toggleKanji}
-            onOpenStrokeOrder={setStrokeOrderKanji}
-          />
         </section>
 
-        <div className="questBoard">
+        <div className="questBoard appShell">
           <KanjiShelf
             t={t}
             language={language}
@@ -391,6 +385,21 @@ export default function App() {
             getProgressStats={getProgressStats}
             getKanjiStatus={getKanjiStatus}
           />
+        </div>
+
+        <div className="storyBand">
+          <div className="storyGrid appShell">
+            <KanjiSpotlight
+              t={t}
+              language={language}
+              kanjiList={currentKanji}
+              selectedSet={selectedSet}
+              canPickMore={canPickMore}
+              onToggleKanji={toggleKanji}
+              onOpenStrokeOrder={setStrokeOrderKanji}
+            />
+            <KanjiHistory language={language} />
+          </div>
         </div>
       </main>
 

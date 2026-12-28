@@ -25,6 +25,7 @@ body {
   margin: 0;
   font-size: var(--text-14);
   line-height: var(--leading-normal);
+  background: var(--color-bg) var(--paper-grain);
 }
 
 button,
@@ -94,7 +95,7 @@ h4 {
   min-height: 44px;
   padding: 8px 18px;
   border: 1px solid transparent;
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-control);
   font-size: var(--text-13);
   font-weight: var(--weight-semibold);
   line-height: var(--leading-snug);
@@ -239,7 +240,7 @@ h4 {
   border-radius: var(--radius-control);
   background: var(--level-fill, var(--color-bg-sunken));
   color: var(--on-level);
-  font: 700 32px / 1 var(--font-jp);
+  font: 400 36px / 1 var(--font-brush);
 }
 
 .orderNumber,
@@ -324,7 +325,8 @@ h4 {
   animation: dialogIn 460ms var(--easing-standard);
   overscroll-behavior: contain;
   scrollbar-width: thin;
-}
+  border-top: 10px solid var(--indigo);
+  }
 
 .modalHeader,
 .modalToolbox,
@@ -345,7 +347,8 @@ h4 {
   font-size: var(--text-28);
   font-weight: var(--weight-bold);
   line-height: 1.2;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.01em;
+  font-family: var(--font-head);
 }
 
 .modalIntro,
@@ -878,9 +881,9 @@ h4 {
   border-radius: var(--radius-control);
   background: var(--level-fill, var(--color-bg-sunken));
   color: var(--on-level);
-  font-family: var(--font-jp);
+  font-family: var(--font-brush);
   font-size: 76px;
-  font-weight: 700;
+  font-weight: 400;
   line-height: 1;
 }
 
@@ -1007,7 +1010,7 @@ h4 {
 .flashcardFront {
   grid-template-rows: auto 1fr auto;
   gap: var(--space-4);
-  background: var(--level-fill, var(--color-tile));
+  background: radial-gradient(circle at 50% 48%, color-mix(in srgb, var(--level-fill), #fffaf0 72%), var(--level-fill) 95%);
 }
 
 .flashcardBack {
@@ -1034,10 +1037,10 @@ h4 {
 }
 
 .flashcardGlyph {
-  font-family: var(--font-jp);
+  font-family: var(--font-brush);
   font-size: clamp(120px, 26vw, 220px);
   line-height: 1;
-  font-weight: 700;
+  font-weight: 400;
   color: inherit;
 }
 
@@ -1166,7 +1169,8 @@ h4 {
   font-size: var(--text-32);
   font-weight: var(--weight-bold);
   color: var(--color-text);
-  letter-spacing: -0.025em;
+  letter-spacing: 0;
+  font-family: var(--font-head);
 }
 
 .flashcardDoneStats {
@@ -1447,9 +1451,9 @@ h4 {
   place-items: center;
   background: var(--color-bg-sunken);
   border-radius: var(--radius-control);
-  font-family: var(--font-jp);
+  font-family: var(--font-brush);
   font-size: 78px;
-  font-weight: var(--weight-medium);
+  font-weight: 400;
   line-height: 1;
   color: var(--color-text);
 }

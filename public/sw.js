@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'kanji-app-v4';
+const CACHE_VERSION = 'kanji-app-v5';
 const APP_SHELL = [
   '/',
   '/index.html',

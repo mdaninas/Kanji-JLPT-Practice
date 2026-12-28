@@ -22,10 +22,10 @@ export function DeckPanel({
   const hasProgress = stats.mastered > 0 || stats.weak > 0 || stats.due > 0;
 
   return (
-    <aside className="deckPanel" id="studyDeck" aria-labelledby="deck-title">
+    <aside className="deckPanel hangingScroll" id="studyDeck" aria-labelledby="deck-title">
       <div className="deckHeading">
         <div className="deckTitleGroup">
-          <span className="deckSymbol"><Icon name="cards" size={19} /></span>
+          <span className="deckSymbol"><Icon name="fan" size={19} /></span>
           <h2 id="deck-title">{t('deckTitle')}</h2>
         </div>
         <span className="deckCapacity" role="status">
@@ -146,7 +146,7 @@ export function DeckPanel({
           onClick={onOpenFlashcard}
           disabled={!hasCards}
         >
-          <Icon name="cards" size={16} />
+          <Icon name="fan" size={16} />
           {t('flashcards')}
         </button>
         <button

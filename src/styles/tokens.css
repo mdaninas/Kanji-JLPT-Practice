@@ -2,33 +2,33 @@
   color-scheme: light;
 
   /* Surfaces */
-  --color-bg:           #ffffff;
-  --color-paper:        #ffffff;
-  --color-bg-sunken:    #e9e9ee;
-  --color-tile:         #f4f4f7;
-  --color-overlay:      rgba(12, 12, 16, 0.4);
+  --color-bg:           #f5eddc;
+  --color-paper:        #fffaf0;
+  --color-bg-sunken:    #e8dcc4;
+  --color-tile:         #fbf4e4;
+  --color-overlay:      rgba(18, 27, 48, 0.55);
 
   /* Ink scale */
-  --color-ink-50:       #e3e3e9;
-  --color-ink-100:      #8b8b96;
-  --color-ink-200:      #62626d;
-  --color-ink-300:      #54545e;
-  --color-ink-500:      #3a3a43;
-  --color-ink-900:      #0f0f13;
+  --color-ink-50:       #dccdb0;
+  --color-ink-100:      #94866e;
+  --color-ink-200:      #6a5d49;
+  --color-ink-300:      #5a4e3d;
+  --color-ink-500:      #443a2e;
+  --color-ink-900:      #231d18;
 
   /* Accents */
-  --color-accent:       #2b3fe0;
-  --color-accent-tint:  #e9ecff;
-  --color-action:       #0f0f13;
-  --color-action-hover: #33333d;
-  --color-on-action:    #ffffff;
-  --color-success:      #0b7247;
-  --color-success-tint: #ddf6e8;
-  --color-danger:       #bb2433;
-  --color-danger-tint:  #ffe7e6;
-  --color-warning:      #946200;
-  --color-warm:         #955000;
-  --color-gold:         #c98a00;
+  --color-accent:       #b02d1a;
+  --color-accent-tint:  #f8dfd2;
+  --color-action:       #b9311c;
+  --color-action-hover: #96230f;
+  --color-on-action:    #fff8ea;
+  --color-success:      #3f6530;
+  --color-success-tint: #e6ecce;
+  --color-danger:       #a3242f;
+  --color-danger-tint:  #f8dcd6;
+  --color-warning:      #8a5b0c;
+  --color-warm:         #8a4a16;
+  --color-gold:         #b8862b;
 
   /* Semantic */
   --color-text:          var(--color-ink-900);
@@ -36,30 +36,30 @@
   --color-text-faint:    var(--color-ink-100);
   --color-text-body:     var(--color-ink-500);
   --color-border:        var(--color-ink-50);
-  --color-border-strong: #c5c5cf;
-  --color-focus-ring:    #2b3fe0;
+  --color-border-strong: #bba67f;
+  --color-focus-ring:    #1f4a80;
 
   /* JLPT swatches */
-  --color-level-n5: #0b7247;
-  --color-level-n4: #0b5fa8;
-  --color-level-n3: #845900;
-  --color-level-n2: #6a3fc4;
-  --color-level-n1: #b83224;
+  --color-level-n5: #4a6418;
+  --color-level-n4: #1f6474;
+  --color-level-n3: #85560a;
+  --color-level-n2: #65508c;
+  --color-level-n1: #a63323;
 
   /* Level colour blocks: the same in both themes, always under --on-level ink */
-  --fill-n5: #7be0a3;
-  --fill-n4: #85c8ff;
-  --fill-n3: #ffd05c;
-  --fill-n2: #c9b0ff;
-  --fill-n1: #ff9f91;
-  --on-level: #0f0f13;
+  --fill-n5: #c3d07c;
+  --fill-n4: #9bcdd4;
+  --fill-n3: #f3c352;
+  --fill-n2: #c9b8e0;
+  --fill-n1: #ee927a;
+  --on-level: #231d18;
 
   /* Stroke order animation — must contrast with --color-paper */
-  --color-stroke-anim: #2b3fe0;
+  --color-stroke-anim: #b02d1a;
 
   /* Typography */
   --font-sans:  "Manrope", "Noto Sans JP", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-jp:    "Noto Sans JP", "Yu Gothic UI", "Hiragino Sans", "Hiragino Kaku Gothic ProN", sans-serif;
+  --font-jp:    "Shippori Mincho", "Yu Mincho", "Hiragino Mincho ProN", serif;
   --font-mono:  ui-monospace, "JetBrains Mono", monospace;
 
   --text-10: 10px;
@@ -101,10 +101,10 @@
   --gutter-desktop: clamp(24px, 3.6vw, 48px);
   --gutter-mobile:  16px;
 
-  --radius-small:   8px;
-  --radius-control: 14px;
-  --radius-card:    22px;
-  --radius-panel:   32px;
+  --radius-small:   5px;
+  --radius-control: 10px;
+  --radius-card:    12px;
+  --radius-panel:   18px;
   --radius-pill:    9999px;
 
   /* Borders */
@@ -113,8 +113,8 @@
   --border-bold:     2px;
 
   --shadow-card:        none;
-  --shadow-card-raised: 0 18px 36px -16px rgba(15, 15, 19, 0.28);
-  --shadow-modal:       0 40px 100px -20px rgba(15, 15, 19, 0.4);
+  --shadow-card-raised: 0 14px 26px -12px rgba(67, 42, 14, 0.45);
+  --shadow-modal:       0 36px 90px -20px rgba(18, 20, 36, 0.6);
 
   /* Motion */
   --duration-instant: 80ms;
@@ -131,51 +131,73 @@
   --z-overlay: 100;
   --z-modal:   1000;
   --z-toast:   2000;
+  --font-brush: "Yuji Syuku", "Shippori Mincho", "Yu Mincho", serif;
+  --font-head: "Shippori Mincho", "Yu Mincho", Georgia, serif;
+  --indigo: #1d3557;
+  --indigo-deep: #14233f;
+  --on-indigo: #fbf0d9;
+  --gold: #c79a3b;
+  --color-accent-solid: #b02d1a;
+  --wood: #4a2c1d;
+  --lantern-glow: rgb(255 176 74 / 0.5);
+  --hero-paper: #fbe4c1;
+  --hero-image: url('/kanji-study-hero.webp');
+  --paper-grain: url('/washi.svg');
 }
 
 [data-theme="dark"] {
   color-scheme: dark;
 
-  --color-bg:           #0b0b0e;
-  --color-paper:        #131317;
-  --color-bg-sunken:    #26262d;
-  --color-tile:         #1a1a20;
-  --color-overlay:      rgba(0, 0, 0, 0.66);
+  --color-bg:           #0e1729;
+  --color-paper:        #17233b;
+  --color-bg-sunken:    #253453;
+  --color-tile:         #1b2944;
+  --color-overlay:      rgba(4, 8, 18, 0.72);
 
-  --color-ink-50:       #2c2c34;
-  --color-ink-100:      #777783;
-  --color-ink-200:      #a0a0ac;
-  --color-ink-300:      #b2b2bd;
-  --color-ink-500:      #d2d2da;
-  --color-ink-900:      #f7f7fa;
-  --color-border-strong: #474752;
-  --color-focus-ring:   #a3aeff;
+  --color-ink-50:       #2f4062;
+  --color-ink-100:      #8590a8;
+  --color-ink-200:      #adb4c4;
+  --color-ink-300:      #bdc3d0;
+  --color-ink-500:      #ded9cd;
+  --color-ink-900:      #fbf0d9;
+  --color-border-strong: #50628a;
+  --color-focus-ring:   #ffc36b;
 
-  --color-accent:       #a3aeff;
-  --color-accent-tint:  #23264a;
-  --color-action:       #f7f7fa;
-  --color-action-hover: #d6d6de;
-  --color-on-action:    #0f0f13;
-  --color-success:      #7be0a3;
-  --color-success-tint: #14321f;
-  --color-danger:       #ff9a8f;
-  --color-danger-tint:  #3d1c1c;
-  --color-warning:      #ffd05c;
-  --color-warm:         #ffbe85;
-  --color-gold:         #ffd05c;
+  --color-accent:       #ffb45e;
+  --color-accent-tint:  #3d3230;
+  --color-action:       #ffb045;
+  --color-action-hover: #ffc674;
+  --color-on-action:    #2a1604;
+  --color-success:      #c3d07c;
+  --color-success-tint: #28361f;
+  --color-danger:       #ff9d85;
+  --color-danger-tint:  #43232a;
+  --color-warning:      #f3c352;
+  --color-warm:         #f7b988;
+  --color-gold:         #f3c352;
 
-  --color-level-n5: #7be0a3;
-  --color-level-n4: #85c8ff;
-  --color-level-n3: #ffd05c;
-  --color-level-n2: #c9b0ff;
-  --color-level-n1: #ff9f91;
+  --color-level-n5: #c3d07c;
+  --color-level-n4: #9bcdd4;
+  --color-level-n3: #f3c352;
+  --color-level-n2: #c9b8e0;
+  --color-level-n1: #f5a08a;
 
 
   /* Stroke order: lighter blue so it reads on dark paper */
-  --color-stroke-anim: #a3aeff;
+  --color-stroke-anim: #ffb45e;
 
   /* Shadows — softer on dark; modal still gets a real one for depth */
   --shadow-card:        none;
-  --shadow-card-raised: 0 18px 36px -16px rgba(0, 0, 0, 0.8);
+  --shadow-card-raised: 0 14px 30px -12px rgba(0, 0, 0, 0.75);
   --shadow-modal:       0 32px 80px -16px rgba(0, 0, 0, 0.8);
+  --indigo: #22365c;
+  --lantern-glow: rgb(255 170 66 / 0.95);
+  --hero-paper: #394468;
+  --hero-image: url('/kanji-study-hero-night.webp');
+  --paper-grain: none;
+}
+
+/* Shippori Mincho has no Vietnamese letters */
+:lang(vi) {
+  --font-head: "Noto Serif", Georgia, serif;
 }
