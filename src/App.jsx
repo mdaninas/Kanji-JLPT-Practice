@@ -404,6 +404,7 @@ export default function App() {
       </main>
 
       <footer className="appFooter appShell">
+        <small className="appCopyright">© 2026 Muhammad Dani Nasution</small>
         <small>{t('dataAttribution')}</small>
         {language === 'zh-Hans' && (
           <small>

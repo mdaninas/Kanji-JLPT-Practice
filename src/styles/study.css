@@ -1318,6 +1318,12 @@
   color: var(--color-text-muted);
 }
 
+.appCopyright {
+  display: block;
+  margin-bottom: var(--space-1);
+  color: var(--color-text);
+}
+
 @media (max-width: 980px) {
   .studyHero::after {
     background:
