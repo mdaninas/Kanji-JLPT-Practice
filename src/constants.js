@@ -8,7 +8,7 @@ export { LANGUAGES, LANGUAGES as SUPPORTED_LANGUAGES } from './languages.js';
 export const MAX_SELECTED_KANJI = 10;
 export const MAX_RANDOM_VOCAB_PER_KANJI = 3;
 export const QUIZ_QUESTION_COUNT = 10;
-export const QUIZ_PROMPT_VERSION = 2;
+export const QUIZ_PROMPT_VERSION = 3;
 
 export { DEFAULT_QUIZ_MODEL, DEFAULT_QUIZ_MODELS, QUIZ_MODELS, isSupportedQuizModel, migrateQuizModelId } from './quizModels.js';
 

@@ -2,7 +2,7 @@ import Anthropic from '@anthropic-ai/sdk';
 import { jsonSchemaOutputFormat } from '@anthropic-ai/sdk/helpers/json-schema';
 import { normalizeLanguage } from '../src/languages.js';
 import { DEFAULT_QUIZ_MODEL, DEFAULT_QUIZ_MODELS, QUIZ_MODELS, migrateQuizModelId } from '../src/quizModels.js';
-import { sanitizeDeckWithServerData } from './vocabLookup.js';
+import { getKnownReadings, sanitizeDeckWithServerData } from './vocabLookup.js';
 
 let anthropicClient;
 
@@ -35,7 +35,6 @@ export function resolveModel(requestedModel) {
 const MAX_KANJI_ITEMS = 10;
 const MAX_VOCAB_PER_KANJI = 10;
 const MAX_QUESTIONS = 10;
-const MIN_SENTENCE_VOCAB = 3;
 const MIN_VALID_RATIO = 0.6;
 const HIRAGANA_RE = /^[ぁ-ゖー]+$/;
 const FIELD_LIMITS = {
@@ -82,13 +81,17 @@ const QUIZ_OUTPUT_SCHEMA = {
           sentence_before: { type: 'string' },
           sentence_after: { type: 'string' },
           sentence_translation: { type: 'string' },
+          other_valid_readings: {
+            type: 'array',
+            items: { type: 'string' },
+          },
           distractors: {
             type: 'array',
             items: { type: 'string' },
           },
           short_explanation: { type: 'string' },
         },
-        required: ['target_vocab', 'distractors'],
+        required: ['target_vocab', 'sentence_before', 'sentence_after', 'sentence_translation', 'other_valid_readings', 'distractors', 'short_explanation'],
         additionalProperties: false,
       },
     },
@@ -221,7 +224,7 @@ function normalizeSentenceParts(question, allowed) {
   const after = asString(question.sentence_after);
   const sentenceText = `${before}${target}${after}`;
 
-  if (!sentenceText.includes(allowed.word)) {
+  if ((!before && !after) || !sentenceText.includes(allowed.word)) {
     Object.assign(question, fallbackSentenceParts(allowed.word));
     return true;
   }
@@ -240,48 +243,27 @@ function collectAllowedVocabWords(deck) {
   ].filter(Boolean);
 }
 
-function buildVocabRichSentenceParts(targetWord, vocabWords) {
-  const uniqueWords = [
-    targetWord,
-    ...vocabWords.filter((word) => word && word !== targetWord),
+function listSentenceVocabWords(question, allowed, deck) {
+  const sentenceText = `${question.sentence_before}${question.sentence_target}${question.sentence_after}`;
+  return [
+    allowed.word,
+    ...collectAllowedVocabWords(deck).filter(
+      (word) => word !== allowed.word && sentenceText.includes(word),
+    ),
   ];
-  const requiredWords = uniqueWords.slice(0, Math.min(MIN_SENTENCE_VOCAB, uniqueWords.length));
-  const restWords = requiredWords.slice(1);
-
-  return {
-    sentence_before: '',
-    sentence_target: targetWord,
-    sentence_after: restWords.length > 0 ? `と${restWords.join('と')}です。` : 'です。',
-    sentence_vocab_words: requiredWords,
-  };
 }
 
-function normalizeSentenceVocabWords(question, allowed, deck) {
-  const allowedWords = collectAllowedVocabWords(deck);
-  const requiredCount = Math.min(MIN_SENTENCE_VOCAB, allowedWords.length);
-  const sentenceText = `${question.sentence_before}${question.sentence_target}${question.sentence_after}`;
-  const wordsInSentence = allowedWords.filter((word) => sentenceText.includes(word));
-
-  if (requiredCount === 0) {
-    question.sentence_vocab_words = [];
-    return false;
+/** Pick distinct target words, taking turns between kanji so each one gets covered. */
+export function selectTargetWords(deck, count) {
+  const queues = deck.map((kanjiItem) => kanjiItem.vocab.map((vocabItem) => vocabItem.word));
+  const targets = new Set();
+  while (targets.size < count && queues.some((queue) => queue.length > 0)) {
+    queues.forEach((queue) => {
+      while (queue.length > 0 && targets.has(queue[0])) queue.shift();
+      if (queue.length > 0 && targets.size < count) targets.add(queue.shift());
+    });
   }
-
-  if (wordsInSentence.length < requiredCount) {
-    const fallbackWords = [
-      allowed.word,
-      ...allowedWords.filter((word) => word !== allowed.word),
-    ];
-
-    Object.assign(question, buildVocabRichSentenceParts(allowed.word, fallbackWords));
-    return true;
-  }
-
-  question.sentence_vocab_words = [
-    allowed.word,
-    ...wordsInSentence.filter((word) => word !== allowed.word),
-  ];
-  return false;
+  return [...targets];
 }
 
 function collectReadingCandidates(deck, correctReading) {
@@ -295,41 +277,29 @@ function collectReadingCandidates(deck, correctReading) {
 }
 
 function normalizeReadingChoices(question, allowed, deck) {
-  const incomingChoices =
-    question.choices && typeof question.choices === 'object' ? question.choices : {};
-  const originalAnswer = CHOICE_LABELS.includes(question.answer) ? question.answer : 'A';
-  const existingCorrectLabel = CHOICE_LABELS.find(
-    (label) => asString(incomingChoices[label]) === allowed.reading,
-  );
-  const correctLabel = existingCorrectLabel || originalAnswer;
-  const candidateReadings = [
-    ...CHOICE_LABELS.map((label) => asString(incomingChoices[label])),
-    ...collectReadingCandidates(deck, allowed.reading),
-  ].filter((reading) => isHiraganaReading(reading));
-  const usedReadings = new Set([allowed.reading]);
-  const normalizedChoices = {
-    [correctLabel]: allowed.reading,
-  };
+  // A wrong choice must not be another correct reading of the same word
+  const excluded = new Set([
+    allowed.reading,
+    ...getKnownReadings(allowed.word),
+    ...(question.other_valid_readings || []),
+  ]);
+  const wrongReadings = [
+    ...new Set([
+      ...(question.distractors || []),
+      ...collectReadingCandidates(deck, allowed.reading),
+    ]),
+  ].filter((reading) => isHiraganaReading(reading) && !excluded.has(reading));
 
-  CHOICE_LABELS.forEach((label) => {
-    if (label === correctLabel) {
-      return;
-    }
-
-    const nextReading = candidateReadings.find(
-      (reading) => reading && !usedReadings.has(reading),
-    );
-
-    if (nextReading) {
-      usedReadings.add(nextReading);
-      normalizedChoices[label] = nextReading;
-    }
-  });
-
+  const [correctLabel, ...wrongLabels] = CHOICE_LABELS;
   question.target_vocab_reading = allowed.reading;
   question.answer = correctLabel;
   question.answer_reading = allowed.reading;
-  question.choices = normalizedChoices;
+  question.choices = { [correctLabel]: allowed.reading };
+  wrongLabels.forEach((label, index) => {
+    if (wrongReadings[index]) question.choices[label] = wrongReadings[index];
+  });
+  delete question.distractors;
+  delete question.other_valid_readings;
 }
 
 function shuffleAnswerPositions(question) {
@@ -353,7 +323,7 @@ function shuffleAnswerPositions(question) {
 
 function finalizeQuestion(question, allowed, deck) {
   const usedFallbackSentence = normalizeSentenceParts(question, allowed);
-  const usedVocabFallback = normalizeSentenceVocabWords(question, allowed, deck);
+  question.sentence_vocab_words = listSentenceVocabWords(question, allowed, deck);
   normalizeReadingChoices(question, allowed, deck);
 
   const choices = question.choices || {};
@@ -380,7 +350,6 @@ function finalizeQuestion(question, allowed, deck) {
   if (
     typeof question.sentence_translation !== 'string'
     || usedFallbackSentence
-    || usedVocabFallback
   ) {
     question.sentence_translation = '';
   }
@@ -435,7 +404,7 @@ function validateQuiz(quiz, deck, requestedCount) {
 
 export function buildKanjiReadingPrompt({
   deck,
-  questionCount = 10,
+  targetWords = selectTargetWords(deck, MAX_QUESTIONS),
   choiceCount = 4,
   explanationLanguage = 'id',
 }) {
@@ -459,8 +428,8 @@ Important language rule:
 - Do not output Indonesian or English inside the Japanese question text or choices, except JSON field names, target_vocab_translation, sentence_translation, and short_explanation.
 
 Core quiz rules:
-- Generate exactly ${questionCount} questions when at least ${questionCount} valid input vocabulary items are available.
-- Generate fewer questions only when fewer valid input vocabulary items are available.
+- Generate exactly ${targetWords.length} questions: one for each of these target words, in this order: ${JSON.stringify(targetWords)}
+- Do not skip, repeat, or replace a target word.
 - Each question must have exactly ${choiceCount} choices.
 - Choices must be labeled A, B, C, D.
 - Each question must have exactly one correct answer.
@@ -481,7 +450,6 @@ Strict data rules:
 - The correct answer must exactly match the input vocab.reading.
 - Copy target_vocab_reading, answer_reading, and the correct choice exactly from input vocab.reading.
 - Do not infer another possible reading if it differs from input vocab.reading.
-- If a vocabulary item has no reading, skip it.
 - Do not modify the target vocab reading.
 - Each vocab item may include vocab.translation from the selected app language.
 - When vocab.translation is provided, copy or lightly normalize it for target_vocab_translation instead of translating from scratch.
@@ -489,23 +457,24 @@ Strict data rules:
 - Translate the full Japanese sentence into ${explanationLanguageName} for sentence_translation.
 
 Sentence context rules:
-- Create a simple natural Japanese sentence for each question.
+- Create a simple natural Japanese sentence for each question, one a native speaker could really say.
+- The sentence must use the target word with exactly its input vocab.reading and meaning. When a word has several readings, choose a context where only the input reading fits.
+- Do not write bare word lists such as "AとBとCです。".
+- sentence_before and sentence_after must not both be empty.
 - Split the sentence into sentence_before, sentence_target, and sentence_after.
 - sentence_target must exactly equal target_vocab.
 - sentence_before + sentence_target + sentence_after must form one complete Japanese sentence.
-- Each sentence must include at least ${MIN_SENTENCE_VOCAB} different vocab.word values from the input data when at least ${MIN_SENTENCE_VOCAB} input vocabulary items are available.
-- If fewer than ${MIN_SENTENCE_VOCAB} input vocabulary items are available, include all available input vocabulary items in the sentence.
-- The included vocab words must come from the random selected input deck only.
-- sentence_vocab_words must list every input vocab.word used in the sentence.
-- sentence_vocab_words must include target_vocab.
+- You may include other input vocabulary words when they fit naturally. Never force them in.
 - Highlight only sentence_target in the UI. Other vocab words should remain inside sentence_before or sentence_after.
 - You may use natural Japanese kanji in the sentence context when it helps the sentence sound natural.
 - Prefer simple JLPT-style Japanese around the target vocabulary.
-- Example shape: sentence_before "", sentence_target "{vocab_word}", sentence_after "\u3068{other_vocab_word}\u3068{third_vocab_word}\u3067\u3059\u3002"
+- Example shape for target 水: sentence_before "のどがかわいたので、", sentence_after "をのみました。"
 
 Distractor rules:
 - Wrong choices must be plausible Japanese readings written in hiragana.
 - Wrong choices must not equal the correct reading.
+- First list in other_valid_readings every other reading that is also correct for the target word in any context, such as にっぽん for 日本 or ついたち for 一日. Use an empty array when there is none.
+- Wrong choices must never be one of those readings. A learner who knows Japanese must see exactly one correct choice.
 - Wrong choices should be based on:
   1. Mixing kunyomi and onyomi from the provided kanji data.
   2. Slight variations of the correct reading.
@@ -513,17 +482,11 @@ Distractor rules:
 - Do not use random non-Japanese strings.
 - Do not use romaji.
 
-Question selection rules:
-- Create at most 1 question per vocab item.
-- Prefer vocabulary from the selected vocab list.
-- Try to distribute questions across different target kanji when possible.
-- If there are fewer valid vocab items than ${questionCount}, generate fewer questions.
-
 Output rules:
 - Return structured JSON matching the schema.
 - sentence_translation must translate sentence_before + target_vocab + sentence_after into ${explanationLanguageName}.
 - short_explanation must be natural ${explanationLanguageName}, based on the provided target kanji and exact vocab reading.
-- distractors must be exactly three plausible hiragana wrong readings.
+- distractors must be exactly five plausible hiragana wrong readings, best first. Three are shown; the rest are spares.
 
 Input data:
 ${JSON.stringify(deck)}
@@ -602,10 +565,9 @@ function mapParsedQuiz(parsed) {
       const distractors = Array.isArray(question.distractors)
         ? question.distractors.map(asString).filter(Boolean)
         : [];
-      const choices = {};
-      CHOICE_LABELS.forEach((label, index) => {
-        if (distractors[index]) choices[label] = distractors[index];
-      });
+      const otherValidReadings = Array.isArray(question.other_valid_readings)
+        ? question.other_valid_readings.map(asString).filter(Boolean)
+        : [];
       return {
         target_vocab: asString(question.target_vocab),
         sentence_before: asString(question.sentence_before),
@@ -613,8 +575,8 @@ function mapParsedQuiz(parsed) {
         sentence_after: asString(question.sentence_after),
         sentence_translation: asString(question.sentence_translation),
         short_explanation: asString(question.short_explanation),
-        choices,
-        answer: 'A',
+        distractors,
+        other_valid_readings: otherValidReadings,
       };
     }),
   };
@@ -633,10 +595,8 @@ export async function generateKanjiReadingQuiz({
 }) {
   const safeDeck = prepareQuizDeck(deck, explanationLanguage);
   const resolvedModel = resolveModel(model);
-  const safeQuestionCount = Math.min(
-    clampQuestionCount(questionCount),
-    safeDeck.reduce((total, item) => total + item.vocab.length, 0),
-  );
+  const targetWords = selectTargetWords(safeDeck, clampQuestionCount(questionCount));
+  const safeQuestionCount = targetWords.length;
 
   if (safeDeck.length === 0 || safeQuestionCount === 0) {
     throw new Error('No valid kanji vocabulary was provided.');
@@ -644,7 +604,7 @@ export async function generateKanjiReadingQuiz({
 
   const prompt = buildKanjiReadingPrompt({
     deck: safeDeck,
-    questionCount: safeQuestionCount,
+    targetWords,
     choiceCount: 4,
     explanationLanguage,
   });

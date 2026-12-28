@@ -18,6 +18,7 @@ const LEVEL_FILES = {
 function loadLanguageIndex(folder) {
   const byWord = new Map();
   const byWordReading = new Map();
+  const readingsByWord = new Map();
 
   Object.entries(LEVEL_FILES).forEach(([levelValue, fileName]) => {
     const filePath = path.join(DATA_ROOT, folder, fileName);
@@ -35,10 +36,12 @@ function loadLanguageIndex(folder) {
       };
       byWordReading.set(`${word}\u0000${reading}`, entry);
       if (!byWord.has(word)) byWord.set(word, entry);
+      if (!readingsByWord.has(word)) readingsByWord.set(word, new Set());
+      readingsByWord.get(word).add(reading);
     });
   });
 
-  return { byWord, byWordReading };
+  return { byWord, byWordReading, readingsByWord };
 }
 
 const languageIndexes = new Map(
@@ -50,6 +53,11 @@ export function resolveVocabEntry(word, reading, language = DEFAULT_LANGUAGE) {
   return index.byWordReading.get(`${word}\u0000${reading}`)
     || index.byWord.get(word)
     || null;
+}
+
+/** Every reading the dataset lists for a word, such as にほん and にっぽん for 日本. */
+export function getKnownReadings(word) {
+  return languageIndexes.get(DEFAULT_LANGUAGE).readingsByWord.get(word) || new Set();
 }
 
 export function sanitizeDeckWithServerData(deck, language = 'id') {

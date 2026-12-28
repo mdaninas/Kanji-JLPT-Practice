@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { DEFAULT_QUIZ_MODELS, LEVEL_LABEL_BY_VALUE, QUIZ_MODELS } from '../constants.js';
-import { isValidQuizCandidate } from '../utils.js';
+import { countPayloadVocab, isValidQuizCandidate } from '../utils.js';
 import { useFocusTrap } from '../hooks/useFocusTrap.js';
 import { useQuizState } from '../hooks/useQuizState.js';
 import { Icon } from './Icon.jsx';
@@ -89,10 +89,10 @@ export function QuizModal({
     }
   }, [availableModels, quizModel, onQuizModelChange]);
 
-  const llmPayloadVocabCount = randomVocabDeck.reduce(
-    (total, kanji) =>
-      total + kanji.vocab.filter((vocab) => isValidQuizCandidate(kanji, vocab)).length,
-    0,
+  const llmPayloadVocabCount = countPayloadVocab(
+    randomVocabDeck.map((kanji) => ({
+      vocab: kanji.vocab.filter((vocab) => isValidQuizCandidate(kanji, vocab)),
+    })),
   );
 
   useEffect(() => {

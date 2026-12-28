@@ -78,11 +78,20 @@ export function useQuizState({
     setQuizAnswers({});
     setQuizError('');
     setActiveQuestionIndex(0);
+    // Draw each word once, so words shared by two kanji don't shrink the quiz
+    const drawnWords = new Set();
     setRandomVocabDeck(
-      selectedStudySet.map((kanji) => ({
-        ...kanji,
-        vocab: pickRandomVocabForKanji(kanji.vocab),
-      })),
+      selectedStudySet.map((kanji) => {
+        const seenWords = new Set(drawnWords);
+        const fresh = sampleItems(kanji.vocab, kanji.vocab.length).filter(({ word }) => {
+          if (seenWords.has(word)) return false;
+          seenWords.add(word);
+          return true;
+        });
+        const vocab = pickRandomVocabForKanji(fresh.length > 0 ? fresh : kanji.vocab);
+        vocab.forEach(({ word }) => drawnWords.add(word));
+        return { ...kanji, vocab };
+      }),
     );
   }
 

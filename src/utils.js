@@ -289,8 +289,9 @@ export function buildQuizPayload({ selectedStudySet, randomVocabDeck, selectedKa
     .filter((kanji) => kanji.vocab.length > 0);
 }
 
+/** A word shared by two selected kanji still makes only one question. */
 export function countPayloadVocab(payload) {
-  return payload.reduce((total, item) => total + item.vocab.length, 0);
+  return new Set(payload.flatMap((item) => item.vocab.map((vocab) => vocab.word))).size;
 }
 
 export function formatReadings(readings, maxReadings) {
