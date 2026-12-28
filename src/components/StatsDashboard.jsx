@@ -2,6 +2,7 @@ import { useRef, useState } from 'react';
 import { LEVELS } from '../constants.js';
 import { useFocusTrap } from '../hooks/useFocusTrap.js';
 import { getDisplayStreak } from '../hooks/useStudyStats.js';
+import { Icon } from './Icon.jsx';
 
 export function StatsDashboard({
   t,
@@ -102,7 +103,7 @@ export function StatsDashboard({
             <h2 id="stats-title">{t('statsTitle')}</h2>
           </div>
           <button type="button" className="iconButton" onClick={onClose} aria-label={t('close')}>
-            x
+            <Icon name="close" />
           </button>
         </div>
 

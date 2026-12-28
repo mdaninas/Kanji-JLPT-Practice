@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { useFocusTrap } from '../hooks/useFocusTrap.js';
+import { Icon } from './Icon.jsx';
 import {
   fetchKanjiSvgText,
   parseSvgSafely,
@@ -105,7 +106,7 @@ export function StrokeOrder({ t, character, onClose }) {
             <h2 id="stroke-title">{t('strokeOrderTitle', { kanji: character })}</h2>
           </div>
           <button type="button" className="iconButton" onClick={onClose} aria-label={t('close')}>
-            x
+            <Icon name="close" />
           </button>
         </div>
 

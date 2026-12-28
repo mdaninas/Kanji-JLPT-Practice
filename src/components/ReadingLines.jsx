@@ -1,4 +1,5 @@
 import { formatReadings, isSpeechSynthesisSupported, speakJapanese } from '../utils.js';
+import { Icon } from './Icon.jsx';
 
 function cleanReadingForSpeech(reading) {
   return String(reading || '').replace(/[.\-‐]/g, '');
@@ -18,7 +19,7 @@ export function SpeakerButton({ text, label }) {
       aria-label={label}
       title={label}
     >
-      🔊
+      <Icon name="speaker" size={14} />
     </button>
   );
 }

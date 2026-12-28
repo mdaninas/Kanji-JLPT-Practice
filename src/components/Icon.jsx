@@ -17,6 +17,7 @@ const paths = {
   clock: 'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z M12 7v5l3 2',
   plus: 'M12 5v14 M5 12h14',
   check: 'm5 12 4 4L19 6',
+  speaker: 'M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z M15.5 9a4.2 4.2 0 0 1 0 6 M18 6.5a7.8 7.8 0 0 1 0 11',
   close: 'm6 6 12 12 M18 6 6 18',
   pen: 'm4 20 4-.8L20 7l-3-3L5 16z M15 6l3 3',
   components: 'M4 4h7v7H4z M13 4h7v7h-7z M4 13h16v7H4z',

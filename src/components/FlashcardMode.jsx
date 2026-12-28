@@ -110,7 +110,8 @@ export function FlashcardMode({ t, studySet, onClose, onRecordResult }) {
             onKeyDown={(e) => e.key === 'Enter' && setFlipped((f) => !f)}
             aria-label={flipped ? t('flashcardBack') : t('flashcardFront')}
           >
-            <div className="flashcardInner">
+            {/* Remount per card so the next answer never shows while the card turns back */}
+            <div className="flashcardInner" key={current.character}>
               <div className="flashcardFace flashcardFront" inert={flipped}>
                 <p className="flashcardHint">{t('flashcardFront')}</p>
                 <span className="flashcardGlyph" lang="ja">{current.character}</span>
@@ -167,7 +168,7 @@ export function FlashcardMode({ t, studySet, onClose, onRecordResult }) {
               onClick={() => handleAnswer(false)}
             >
               <span>{t('flashcardPractice')}</span>
-              <span style={{ fontSize: 9, opacity: 0.7, letterSpacing: 2 }}>{t('flashcardKeyAgain')}</span>
+              <small>{t('flashcardKeyAgain')}</small>
             </button>
             <button
               type="button"
@@ -175,7 +176,7 @@ export function FlashcardMode({ t, studySet, onClose, onRecordResult }) {
               onClick={() => handleAnswer(true)}
             >
               <span>{t('flashcardGotIt')}</span>
-              <span style={{ fontSize: 9, opacity: 0.7, letterSpacing: 2 }}>{t('flashcardKeyGood')}</span>
+              <small>{t('flashcardKeyGood')}</small>
             </button>
           </div>
         )}

@@ -8,8 +8,8 @@
   position: sticky;
   top: 0;
   z-index: var(--z-sticky);
-  background: var(--color-paper);
-  border-bottom: 1px solid var(--color-border);
+  background: color-mix(in srgb, var(--color-bg) 78%, transparent);
+  backdrop-filter: blur(18px) saturate(1.5);
 }
 
 .topBar {
@@ -17,7 +17,7 @@
   grid-template-columns: 1fr auto 1fr;
   align-items: center;
   gap: var(--space-4);
-  min-height: 68px;
+  min-height: 72px;
 }
 
 .brandBlock {
@@ -50,16 +50,19 @@
   align-items: center;
   justify-content: center;
   gap: 6px;
-  min-height: 38px;
-  padding: 6px 11px;
+  min-height: 40px;
+  padding: 6px 14px;
   border: 0;
-  border-radius: var(--radius-control);
+  border-radius: var(--radius-pill);
   background: transparent;
   color: var(--color-text-body);
   font-size: var(--text-13);
   font-weight: var(--weight-semibold);
   text-decoration: none;
   white-space: nowrap;
+  transition: 
+    background var(--duration-fast) var(--easing-standard),
+    color var(--duration-fast) var(--easing-standard);
 }
 
 .topNavItem:hover:not(:disabled) {
@@ -69,8 +72,8 @@
 
 .collectionNav,
 .collectionNav:hover:not(:disabled) {
-  background: var(--color-accent-tint);
-  color: var(--color-accent);
+  background: var(--color-bg-sunken);
+  color: var(--color-text);
 }
 
 .topNavItem:disabled {
@@ -110,12 +113,13 @@
   padding: 0 28px 0 34px;
   appearance: none;
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-control);
+  border-radius: var(--radius-pill);
   background: var(--color-paper);
   font-size: var(--text-13);
   font-weight: var(--weight-medium);
   text-overflow: ellipsis;
   cursor: pointer;
+  transition: border-color var(--duration-fast) var(--easing-standard);
 }
 
 .languagePicker select:hover,
@@ -129,7 +133,7 @@
 }
 
 .studyPage {
-  padding-block: 26px var(--space-8);
+  padding-block: var(--space-2) var(--space-16);
 }
 
 .studyPage,
@@ -140,70 +144,102 @@
 }
 
 .studyHero {
+  position: relative;
+  isolation: isolate;
   display: flex;
   align-items: center;
-  min-height: 300px;
-  margin-bottom: var(--space-6);
+  min-height: clamp(340px, 46dvh, 460px);
+  margin-bottom: var(--space-12);
   overflow: hidden;
-  border: 1px solid color-mix(in srgb, var(--hero-paper), var(--hero-ink) 8%);
   border-radius: var(--radius-panel);
   background-color: var(--hero-paper);
-  background-image:
-    linear-gradient(90deg, var(--hero-veil) 0%, var(--hero-veil) 26%, transparent 69%),
-    url('/kanji-study-hero.webp');
-  background-position: center, center 46%;
-  background-size: cover;
-  background-repeat: no-repeat;
-  box-shadow: var(--shadow-card);
+}
+
+.studyHero::before,
+.studyHero::after {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  content: '';
+}
+
+.studyHero::before {
+  background: url('/kanji-study-hero.webp') center 46% / cover no-repeat;
+  animation: heroSettle 1800ms var(--easing-standard);
+}
+
+.studyHero::after {
+  background: linear-gradient(90deg, var(--hero-veil) 0%, var(--hero-veil) 24%, transparent 66%);
+}
+
+[data-theme="dark"] .studyHero::before {
+  filter: brightness(0.74) saturate(0.92);
+}
+
+@keyframes heroSettle {
+  from { transform: scale(1.09); }
 }
 
 .heroContent {
-  max-width: 510px;
+  max-width: 600px;
   padding: var(--space-8) clamp(26px, 4.4vw, 60px);
 }
 
 .heroContent h1 {
   color: var(--hero-ink);
-  font-family: var(--font-display);
-  font-size: clamp(3.15rem, 5vw, 4.45rem);
-  font-weight: 600;
-  line-height: 0.99;
-  letter-spacing: -0.045em;
+  font-size: clamp(3.1rem, 5.4vw, 4.9rem);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.04em;
+  word-spacing: 0.06em;
 }
 
 .heroContent h1 span {
   display: block;
-  color: var(--hero-accent);
 }
 
 .heroContent p {
   max-width: 32ch;
   margin-top: var(--space-4);
   color: var(--hero-body);
-  font-size: 15px;
+  font-size: var(--text-16);
   line-height: 1.55;
+  font-weight: var(--weight-medium);
 }
 
 .heroContent .heroLink {
   gap: 12px;
-  margin-top: var(--space-5);
+  margin-top: var(--space-6);
+  min-height: 50px;
+  padding-inline: 24px;
+  font-size: var(--text-14);
+}
+
+.heroContent > * {
+  animation: riseIn 800ms var(--easing-standard) backwards;
+}
+
+.heroContent > :nth-child(2) { animation-delay: 90ms; }
+.heroContent > :nth-child(3) { animation-delay: 180ms; }
+
+.heroLink .uiIcon {
+  transition: transform var(--duration-base) var(--easing-standard);
+}
+
+.heroLink:hover .uiIcon {
+  transform: translateY(3px);
 }
 
 .questBoard {
   display: grid;
   grid-template-columns: minmax(0, 1fr) clamp(322px, 27vw, 370px);
   align-items: start;
-  gap: var(--space-5);
+  gap: clamp(24px, 3vw, 44px);
 }
 
 .kanjiShelf,
 .deckPanel {
   min-width: 0;
-  padding: var(--space-6);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-panel);
-  background: var(--color-paper);
-  box-shadow: var(--shadow-card);
 }
 
 .shelfHeading,
@@ -222,9 +258,9 @@
 }
 
 .shelfHeading h2 {
-  font-size: var(--text-28);
+  font-size: var(--text-32);
   font-weight: var(--weight-bold);
-  letter-spacing: -0.04em;
+  letter-spacing: -0.03em;
 }
 
 .shelfActions {
@@ -237,21 +273,27 @@
 
 .shelfActions .shuffleButton {
   color: var(--color-accent);
-  background: var(--color-accent-tint);
-  border-color: transparent;
 }
 
 .shelfActions .shuffleButton:hover:not(:disabled) {
-  color: var(--color-accent);
-  background: var(--color-accent-tint);
   border-color: var(--color-accent);
+  background: var(--color-accent-tint);
+  color: var(--color-accent);
+}
+
+.shuffleButton .uiIcon {
+  transition: transform var(--duration-slow) var(--easing-standard);
+}
+
+.shuffleButton:hover:not(:disabled) .uiIcon {
+  transform: rotate(180deg);
 }
 
 .toolRow {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   gap: var(--space-3);
-  margin-block: var(--space-4);
+  margin-block: var(--space-5) var(--space-4);
 }
 
 .searchBox {
@@ -263,27 +305,36 @@
 
 .searchBox > .uiIcon {
   position: absolute;
-  inset-inline-start: 13px;
+  inset-inline-start: 18px;
   color: var(--color-text-muted);
   pointer-events: none;
 }
 
 .searchBox input,
 .sortBox select {
-  min-height: 44px;
-  background: var(--color-tile);
+  min-height: 50px;
+  background: var(--color-paper);
 }
 
 .searchBox input {
   width: 100%;
   min-width: 0;
-  padding: 0 12px 0 40px;
+  padding: 0 18px 0 46px;
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-control);
+  border-radius: var(--radius-pill);
+  transition: 
+    border-color var(--duration-fast) var(--easing-standard),
+    box-shadow var(--duration-fast) var(--easing-standard);
 }
 
 .searchBox input:hover {
   border-color: var(--color-border-strong);
+}
+
+.searchBox input:focus {
+  border-color: var(--color-focus-ring);
+  outline: none;
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-focus-ring) 18%, transparent);
 }
 
 .searchBox input::placeholder {
@@ -299,9 +350,8 @@
 
 .shelfMeta {
   min-height: 42px;
-  margin-block: var(--space-4) var(--space-2);
-  padding-top: var(--space-2);
-  border-top: 1px solid var(--color-border);
+  margin-block: var(--space-3);
+  padding-top: 0;
 }
 
 .statusLine {
@@ -333,8 +383,8 @@
 .toggleTrack {
   display: inline-flex;
   align-items: center;
-  width: 33px;
-  height: 19px;
+  width: 38px;
+  height: 23px;
   padding: 2px;
   border: 1px solid var(--color-border-strong);
   border-radius: var(--radius-pill);
@@ -343,12 +393,12 @@
 }
 
 .toggleTrack::before {
-  width: 13px;
-  height: 13px;
+  width: 17px;
+  height: 17px;
   border-radius: 50%;
   background: var(--color-text-muted);
   content: '';
-  transition: transform var(--duration-fast) var(--easing-standard);
+  transition: transform var(--duration-base) var(--easing-standard);
 }
 
 .vocabFilterToggle input:checked + .toggleTrack {
@@ -357,7 +407,7 @@
 }
 
 .vocabFilterToggle input:checked + .toggleTrack::before {
-  transform: translateX(14px);
+  transform: translateX(15px);
   background: var(--color-on-action);
 }
 
@@ -377,10 +427,10 @@
 }
 
 .kanjiGrid {
-  --kanji-tile-gap: 10px;
+  --kanji-tile-gap: 12px;
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(max(98px, calc((100% - 5 * var(--kanji-tile-gap)) / 6)), 1fr));
-  grid-auto-rows: 140px;
+  grid-auto-rows: 156px;
   gap: var(--kanji-tile-gap);
 }
 
@@ -390,9 +440,8 @@
   align-items: center;
   justify-content: center;
   gap: 6px;
-  margin-top: var(--space-4);
-  padding-top: var(--space-4);
-  border-top: 1px solid var(--color-border);
+  margin-top: var(--space-6);
+  padding-top: 0;
 }
 
 .kanjiPageButton {
@@ -401,24 +450,26 @@
   min-height: 40px;
   place-items: center;
   padding: 0 5px;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-control);
-  background: var(--color-tile);
+  border: 1px solid transparent;
+  border-radius: var(--radius-pill);
+  background: transparent;
   color: var(--color-text-body);
   font-size: var(--text-13);
   font-weight: var(--weight-semibold);
   font-variant-numeric: tabular-nums;
+  transition: 
+    background var(--duration-fast) var(--easing-standard),
+    color var(--duration-fast) var(--easing-standard);
 }
 
 .kanjiPageButton:hover:not(:disabled):not([aria-current]) {
-  border-color: var(--color-accent);
-  color: var(--color-accent);
+  background: var(--color-bg-sunken);
+  color: var(--color-text);
 }
 
 .kanjiPageButton[aria-current="page"] {
-  border-color: var(--color-action);
-  background: var(--color-action);
-  color: var(--color-on-action);
+  background: var(--color-text);
+  color: var(--color-bg);
 }
 
 .kanjiPageButton:disabled {
@@ -438,23 +489,44 @@
   align-items: center;
   gap: 2px;
   min-width: 0;
-  padding: 8px;
+  padding: 10px;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-card);
-  background: var(--color-tile);
+  background: var(--color-paper);
   text-align: center;
   outline-offset: -3px;
-  transition: background var(--duration-fast), border-color var(--duration-fast), box-shadow var(--duration-fast);
+  transition: 
+    background var(--duration-base) var(--easing-standard),
+    border-color var(--duration-base) var(--easing-standard),
+    box-shadow var(--duration-base) var(--easing-standard),
+    transform var(--duration-base) var(--easing-standard);
+  animation: riseIn 520ms var(--easing-standard) backwards;
 }
 
 .kanjiTile:hover:not(:disabled) {
-  border-color: var(--color-accent);
+  border-color: var(--color-border-strong);
   box-shadow: var(--shadow-card-raised);
+  transform: translateY(-4px);
 }
+
+.kanjiTile:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+/* New tiles arrive as a short wave, row by row */
+.kanjiTile:nth-child(6n + 2) { animation-delay: 25ms; }
+.kanjiTile:nth-child(6n + 3) { animation-delay: 50ms; }
+.kanjiTile:nth-child(6n + 4) { animation-delay: 75ms; }
+.kanjiTile:nth-child(6n + 5) { animation-delay: 100ms; }
+.kanjiTile:nth-child(6n) { animation-delay: 125ms; }
 
 .kanjiTile.selected {
   border-color: var(--color-accent);
   background: var(--color-accent-tint);
+}
+
+.kanjiTile.selected:hover:not(:disabled) {
+  border-color: var(--color-accent);
 }
 
 .kanjiTile:disabled {
@@ -497,11 +569,14 @@
 
 .tilePick {
   display: grid;
-  width: 19px;
-  height: 19px;
+  width: 22px;
+  height: 22px;
   place-items: center;
   border-radius: 50%;
   color: var(--color-text-muted);
+  transition: 
+    background var(--duration-fast) var(--easing-standard),
+    color var(--duration-fast) var(--easing-standard);
 }
 
 .kanjiTile:hover:not(:disabled) .tilePick {
@@ -512,6 +587,14 @@
 .kanjiTile.selected:hover .tilePick {
   background: var(--color-action);
   color: var(--color-on-action);
+}
+
+.kanjiTile.selected .tilePick .uiIcon {
+  animation: pickPop var(--duration-base) var(--easing-standard);
+}
+
+@keyframes pickPop {
+  from { transform: scale(0.2) rotate(-40deg); }
 }
 
 .statusDot {
@@ -529,9 +612,10 @@
   margin-top: 2px;
   color: var(--color-text);
   font-family: var(--font-serif);
-  font-size: 42px;
+  font-size: 48px;
   font-weight: var(--weight-semibold);
   line-height: 1.04;
+  transition: color var(--duration-base) var(--easing-standard);
 }
 
 .kanjiTile.selected .kanjiGlyph {
@@ -566,7 +650,7 @@
 .kanjiBadge {
   overflow: hidden;
   color: var(--color-text-muted);
-  font-size: var(--text-9);
+  font-size: var(--text-10);
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -584,7 +668,11 @@
 
 .deckPanel {
   position: sticky;
-  top: 86px;
+  top: 88px;
+  padding: var(--space-6);
+  border-radius: var(--radius-panel);
+  background: var(--color-paper);
+  box-shadow: var(--shadow-card);
 }
 
 .deckHeading,
@@ -601,7 +689,7 @@
 .deckHeading h2 {
   font-size: 21px;
   font-weight: var(--weight-bold);
-  letter-spacing: -0.035em;
+  letter-spacing: -0.025em;
 }
 
 .deckSymbol {
@@ -621,8 +709,8 @@
 }
 
 .deckCapacity strong {
-  color: var(--color-accent);
-  font-size: var(--text-18);
+  color: var(--color-text);
+  font-size: var(--text-22);
 }
 
 .deckCapacityTrack,
@@ -638,9 +726,10 @@
 .deckCapacityTrack span,
 .progressSegment {
   flex: 1;
-  height: 4px;
+  height: 6px;
   border-radius: var(--radius-pill);
   background: var(--color-bg-sunken);
+  transition: background var(--duration-base) var(--easing-standard);
 }
 
 .deckCapacityTrack .filled {
@@ -675,7 +764,6 @@
   gap: var(--space-5);
   min-height: 200px;
   padding: var(--space-5);
-  border: 1px dashed var(--color-border-strong);
   border-radius: var(--radius-card);
   background: var(--color-tile);
   color: var(--color-text-muted);
@@ -711,6 +799,7 @@
   background: var(--color-bg-sunken);
   transform: rotate(-16deg);
   content: '';
+  transition: transform var(--duration-slow) var(--easing-standard);
 }
 
 .emptyCardStack span {
@@ -722,7 +811,11 @@
   color: var(--color-accent);
   font: 600 30px / 1 var(--font-serif);
   transform: rotate(9deg);
+  transition: transform var(--duration-slow) var(--easing-standard);
 }
+
+.deckEmpty:hover .emptyCardStack::before { transform: rotate(-24deg) translateX(-4px); }
+.deckEmpty:hover .emptyCardStack span { transform: rotate(14deg) translateX(4px); }
 
 .deckActions {
   display: grid;
@@ -763,9 +856,9 @@
   display: grid;
   gap: var(--space-3);
   padding: var(--space-3);
-  border: 1px solid var(--color-border);
   border-radius: var(--radius-card);
   background: var(--color-tile);
+  animation: riseIn 420ms var(--easing-standard);
 }
 
 .deckCard .deckKanji {
@@ -798,9 +891,12 @@
   height: 28px;
   place-items: center;
   border: 0;
-  border-radius: var(--radius-small);
+  border-radius: 50%;
   background: transparent;
   color: var(--color-text-muted);
+  transition: 
+    background var(--duration-fast) var(--easing-standard),
+    color var(--duration-fast) var(--easing-standard);
 }
 
 .removeDeckButton:hover {
@@ -825,13 +921,16 @@
   display: inline-grid;
   min-height: 33px;
   place-items: center;
-  padding: 4px 7px;
+  padding: 4px 10px;
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-small);
+  border-radius: var(--radius-pill);
   background: var(--color-paper);
   color: var(--color-text-body);
   font-size: var(--text-11);
   font-weight: var(--weight-medium);
+  transition: 
+    border-color var(--duration-fast) var(--easing-standard),
+    color var(--duration-fast) var(--easing-standard);
 }
 
 .deckCardFooter button:hover {
@@ -850,10 +949,8 @@
   }
 
   .studyHero {
-    min-height: 254px;
-    margin-bottom: var(--space-5);
-    background-position: center, right 46%;
-    background-size: cover, auto 150%;
+    min-height: 300px;
+    margin-bottom: var(--space-8);
   }
 
   .heroContent {
@@ -934,16 +1031,20 @@
 
   .studyHero {
     min-height: 0;
-    margin-bottom: var(--space-4);
-    background-image:
-      linear-gradient(157deg, var(--hero-paper) 29%, var(--hero-veil) 49%, transparent 79%),
-      url('/kanji-study-hero.webp');
-    background-position: center, right bottom;
-    background-size: cover, auto 72%;
+    margin-bottom: var(--space-8);
+  }
+
+  .studyHero::before {
+    background-position: right bottom;
+    background-size: auto 78%;
+  }
+
+  .studyHero::after {
+    background: linear-gradient(170deg, var(--hero-paper) 36%, var(--hero-veil) 52%, transparent 82%);
   }
 
   .heroContent {
-    padding: 24px 22px 74px;
+    padding: 30px 24px 130px;
   }
 
   .heroContent h1 {
@@ -960,17 +1061,15 @@
   }
 
   .questBoard {
-    gap: var(--space-4);
+    gap: var(--space-8);
   }
 
-  .kanjiShelf,
   .deckPanel {
-    padding: var(--space-4);
-    border-radius: var(--radius-card);
+    padding: var(--space-5);
   }
 
   .shelfHeading h2 {
-    font-size: 23px;
+    font-size: 26px;
   }
 
   .shelfLevels > span {

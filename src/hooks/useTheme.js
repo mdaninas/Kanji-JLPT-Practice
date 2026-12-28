@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useLayoutEffect, useState } from 'react';
 import { STORAGE_KEYS } from '../storageKeys.js';
 
 const STORAGE_KEY = STORAGE_KEYS.theme;
@@ -25,7 +25,8 @@ function getSystemTheme() {
 export function useTheme() {
   const [theme, setTheme] = useState(() => readStoredTheme() || getSystemTheme());
 
-  useEffect(() => {
+  // Before first paint, so a dark-theme visit never flashes light
+  useLayoutEffect(() => {
     if (typeof document !== 'undefined') {
       document.documentElement.setAttribute('data-theme', theme);
     }

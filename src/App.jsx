@@ -25,6 +25,7 @@ import {
   sortKanjiList,
   vocabSortForLevels,
 } from './utils.js';
+import { withViewTransition } from './viewTransition.js';
 
 import { DeckPanel } from './components/DeckPanel.jsx';
 import { FlashcardMode } from './components/FlashcardMode.jsx';
@@ -127,12 +128,14 @@ export default function App() {
   useEffect(() => {
     function handleKeyDown(event) {
       if (event.key === 'Escape') {
-        setIsVocabModalOpen(false);
-        setPreviewKanjiCharacter('');
-        setIsFlashcardOpen(false);
-        setIsStatsOpen(false);
-        setStrokeOrderKanji('');
-        setBreakdownKanji('');
+        withViewTransition(() => {
+          setIsVocabModalOpen(false);
+          setPreviewKanjiCharacter('');
+          setIsFlashcardOpen(false);
+          setIsStatsOpen(false);
+          setStrokeOrderKanji('');
+          setBreakdownKanji('');
+        });
       }
     }
     if (isVocabModalOpen || previewKanjiCharacter || isFlashcardOpen || isStatsOpen || strokeOrderKanji || breakdownKanji) {
@@ -308,7 +311,7 @@ export default function App() {
             <button
               type="button"
               className="iconButton themeToggle"
-              onClick={toggleTheme}
+              onClick={() => withViewTransition(toggleTheme)}
               aria-label={themeLabel}
               aria-pressed={theme === 'dark'}
               title={themeLabel}
@@ -408,7 +411,7 @@ export default function App() {
           onPreferredVocabLevelsChange={setPreferredVocabLevels}
           quizModel={quizModel}
           onQuizModelChange={setQuizModel}
-          onClose={() => setIsVocabModalOpen(false)}
+          onClose={() => withViewTransition(() => setIsVocabModalOpen(false))}
           onRecordQuizResults={recordQuizResults}
           onRecordSession={recordSession}
           quizCache={quizCache}
@@ -452,7 +455,7 @@ export default function App() {
             replaceProgress(parsed.progress || {});
             replaceStats(parsed.stats || {});
           }}
-          onClose={() => setIsStatsOpen(false)}
+          onClose={() => withViewTransition(() => setIsStatsOpen(false))}
         />
       )}
 
@@ -460,7 +463,7 @@ export default function App() {
         <StrokeOrder
           t={t}
           character={strokeOrderKanji}
-          onClose={() => setStrokeOrderKanji('')}
+          onClose={() => withViewTransition(() => setStrokeOrderKanji(''))}
         />
       )}
 
@@ -468,7 +471,7 @@ export default function App() {
         <KanjiBreakdown
           t={t}
           character={breakdownKanji}
-          onClose={() => setBreakdownKanji('')}
+          onClose={() => withViewTransition(() => setBreakdownKanji(''))}
         />
       )}
 
@@ -476,7 +479,7 @@ export default function App() {
         <VocabPreviewModal
           t={t}
           previewKanji={previewKanji}
-          onClose={() => setPreviewKanjiCharacter('')}
+          onClose={() => withViewTransition(() => setPreviewKanjiCharacter(''))}
         />
       )}
 
@@ -484,7 +487,7 @@ export default function App() {
         <FlashcardMode
           t={t}
           studySet={selectedStudySet}
-          onClose={() => setIsFlashcardOpen(false)}
+          onClose={() => withViewTransition(() => setIsFlashcardOpen(false))}
           onRecordResult={recordResult}
         />
       )}

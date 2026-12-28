@@ -1,6 +1,7 @@
 import { LEVEL_LABEL_BY_VALUE } from '../constants.js';
 import { useFocusTrap } from '../hooks/useFocusTrap.js';
 import { ReadingLines } from './ReadingLines.jsx';
+import { Icon } from './Icon.jsx';
 
 export function VocabPreviewModal({ t, previewKanji, onClose }) {
   const modalRef = useFocusTrap();
@@ -29,7 +30,7 @@ export function VocabPreviewModal({ t, previewKanji, onClose }) {
             </h2>
           </div>
           <button type="button" className="iconButton" onClick={onClose} aria-label={t('close')}>
-            x
+            <Icon name="close" />
           </button>
         </div>
 

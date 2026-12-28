@@ -2,33 +2,33 @@
   color-scheme: light;
 
   /* Surfaces */
-  --color-bg:           #f7f4ee;
-  --color-paper:        #fffdfa;
-  --color-bg-sunken:    #f2ebe3;
-  --color-tile:         #fcf9f4;
-  --color-overlay:      rgba(33, 26, 22, 0.5);
+  --color-bg:           #f3f6f9;
+  --color-paper:        #ffffff;
+  --color-bg-sunken:    #e8edf3;
+  --color-tile:         #f8fafc;
+  --color-overlay:      rgba(16, 26, 40, 0.42);
 
   /* Ink scale */
-  --color-ink-50:       #e9dfd3;
-  --color-ink-100:      #a09084;
-  --color-ink-200:      #75675c;
-  --color-ink-300:      #66594f;
-  --color-ink-500:      #4d433b;
-  --color-ink-900:      #25221e;
+  --color-ink-50:       #dde4ec;
+  --color-ink-100:      #8593a2;
+  --color-ink-200:      #5a6979;
+  --color-ink-300:      #4e5d6e;
+  --color-ink-500:      #3a495a;
+  --color-ink-900:      #14202e;
 
   /* Accents */
-  --color-accent:       #a6402e;
-  --color-accent-tint:  #f9e9e2;
-  --color-action:       #aa412e;
-  --color-action-hover: #903323;
-  --color-on-action:    #fffaf5;
-  --color-success:      #446749;
-  --color-success-tint: #eaf1e7;
-  --color-danger:       #a13335;
-  --color-danger-tint:  #f9e8e7;
-  --color-warning:      #91641e;
-  --color-warm:         #985032;
-  --color-gold:         #a66e21;
+  --color-accent:       #b93a22;
+  --color-accent-tint:  #fdece7;
+  --color-action:       #c23f26;
+  --color-action-hover: #a5321c;
+  --color-on-action:    #ffffff;
+  --color-success:      #2b6e52;
+  --color-success-tint: #e4f3ec;
+  --color-danger:       #a92c43;
+  --color-danger-tint:  #fbe9ec;
+  --color-warning:      #8f6212;
+  --color-warm:         #8a5316;
+  --color-gold:         #b17a1b;
 
   /* Semantic */
   --color-text:          var(--color-ink-900);
@@ -36,33 +36,30 @@
   --color-text-faint:    var(--color-ink-100);
   --color-text-body:     var(--color-ink-500);
   --color-border:        var(--color-ink-50);
-  --color-border-strong: #d6c6b6;
-  --color-focus-ring:    var(--color-accent);
+  --color-border-strong: #c1ccd8;
+  --color-focus-ring:    #2d5f96;
 
   /* JLPT swatches */
-  --color-level-n5: #496350;
-  --color-level-n4: #3c6480;
-  --color-level-n3: #875b26;
-  --color-level-n2: #735582;
-  --color-level-n1: #9b4d48;
+  --color-level-n5: #2b6e52;
+  --color-level-n4: #25628f;
+  --color-level-n3: #8a5a12;
+  --color-level-n2: #6b4d94;
+  --color-level-n1: #a8374a;
 
   /* Illustration and text overlay */
-  --hero-paper:  #f6e5c8;
-  --hero-ink:    #2c231c;
-  --hero-body:   #5b4637;
-  --hero-accent: #a63c28;
-  --hero-veil:   rgb(255 242 217 / 0.72);
+  --hero-paper:  #f5e6cb;
+  --hero-ink:    #172434;
+  --hero-body:   #3d4753;
+  --hero-veil:   rgb(248 235 211 / 0.9);
 
   /* Stroke order animation — must contrast with --color-paper */
-  --color-stroke-anim: #1f7a70;
+  --color-stroke-anim: #c23f26;
 
   /* Typography */
-  --font-sans:  "Inter", "Helvetica Neue", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-sans:  "Plus Jakarta Sans", "Noto Sans JP", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-serif: "Noto Serif JP", "Yu Mincho", "Hiragino Mincho ProN", serif;
-  --font-display: "Playfair Display", Georgia, serif;
   --font-mono:  ui-monospace, "JetBrains Mono", monospace;
 
-  --text-9:   9px;
   --text-10: 10px;
   --text-11: 11px;
   --text-12: 12px;
@@ -73,22 +70,15 @@
   --text-22: 22px;
   --text-28: 28px;
   --text-32: 32px;
-  --text-42: 42px;
-  --text-hero: 240px;
-  --text-hero-mobile: 160px;
+  --text-40: 40px;
 
   --tracking-tight:   -0.5px;
-  --tracking-normal:   0;
-  --tracking-wide:     1px;
-  --tracking-widest:   3px;
-  --tracking-mega:     5px;
 
   --weight-regular:    400;
   --weight-medium:     500;
   --weight-semibold:   600;
   --weight-bold:       700;
 
-  --leading-display:   0.85;
   --leading-tight:     1.1;
   --leading-snug:      1.3;
   --leading-normal:    1.5;
@@ -109,10 +99,10 @@
   --gutter-desktop: clamp(24px, 3.6vw, 48px);
   --gutter-mobile:  16px;
 
-  --radius-small:   6px;
-  --radius-control: 10px;
-  --radius-card:    14px;
-  --radius-panel:   22px;
+  --radius-small:   8px;
+  --radius-control: 12px;
+  --radius-card:    18px;
+  --radius-panel:   28px;
   --radius-pill:    9999px;
 
   /* Borders */
@@ -120,16 +110,16 @@
   --border-strong:   1.5px;
   --border-bold:     2px;
 
-  --shadow-card:        0 1px 2px rgba(69, 41, 17, 0.04), 0 10px 30px rgba(69, 41, 17, 0.04);
-  --shadow-card-raised: 0 4px 14px rgba(69, 41, 17, 0.08);
-  --shadow-modal:       0 22px 70px rgba(36, 22, 12, 0.2);
+  --shadow-card:        0 1px 2px rgba(20, 38, 60, 0.05), 0 12px 32px -12px rgba(20, 38, 60, 0.1);
+  --shadow-card-raised: 0 2px 4px rgba(20, 38, 60, 0.05), 0 16px 32px -12px rgba(20, 38, 60, 0.22);
+  --shadow-modal:       0 32px 80px -16px rgba(14, 26, 42, 0.38);
 
   /* Motion */
   --duration-instant: 80ms;
-  --duration-fast:   140ms;
-  --duration-base:   220ms;
-  --duration-slow:   360ms;
-  --easing-standard: cubic-bezier(0.2, 0.7, 0.3, 1);
+  --duration-fast:   180ms;
+  --duration-base:   320ms;
+  --duration-slow:   620ms;
+  --easing-standard: cubic-bezier(0.22, 1, 0.36, 1);
   --easing-decel:    cubic-bezier(0, 0.5, 0.2, 1);
   --easing-accel:    cubic-bezier(0.4, 0, 1, 1);
 
@@ -144,50 +134,50 @@
 [data-theme="dark"] {
   color-scheme: dark;
 
-  --color-bg:           #191714;
-  --color-paper:        #231f1c;
-  --color-bg-sunken:    #2d2723;
-  --color-tile:         #292420;
-  --color-overlay:      rgba(9, 7, 5, 0.72);
+  --color-bg:           #0d141d;
+  --color-paper:        #141d29;
+  --color-bg-sunken:    #1e2a39;
+  --color-tile:         #182331;
+  --color-overlay:      rgba(4, 8, 14, 0.68);
 
-  --color-ink-50:       #40362f;
-  --color-ink-100:      #8e7e70;
-  --color-ink-200:      #b8a99d;
-  --color-ink-300:      #c3b4a7;
-  --color-ink-500:      #ddd1c3;
-  --color-ink-900:      #f6eee4;
-  --color-border-strong: #59493f;
+  --color-ink-50:       #263445;
+  --color-ink-100:      #6f8195;
+  --color-ink-200:      #98a8b9;
+  --color-ink-300:      #a9b8c8;
+  --color-ink-500:      #c7d2de;
+  --color-ink-900:      #eef3f8;
+  --color-border-strong: #3b4d63;
+  --color-focus-ring:   #8cc4ee;
 
-  --color-accent:       #efa28d;
-  --color-accent-tint:  #412b24;
-  --color-action:       #e7927b;
-  --color-action-hover: #f3ac97;
-  --color-on-action:    #2c1914;
-  --color-success:      #a9c794;
-  --color-success-tint: #293328;
-  --color-danger:       #f1a2a5;
-  --color-danger-tint:  #462a2a;
-  --color-warning:      #dfb373;
-  --color-warm:         #e5a685;
-  --color-gold:         #e0b16e;
+  --color-accent:       #ff947b;
+  --color-accent-tint:  #38242a;
+  --color-action:       #f2694c;
+  --color-action-hover: #ff8268;
+  --color-on-action:    #1d0a05;
+  --color-success:      #7fd0a8;
+  --color-success-tint: #17332c;
+  --color-danger:       #ff9aa9;
+  --color-danger-tint:  #3b2029;
+  --color-warning:      #e6b768;
+  --color-warm:         #ecb27c;
+  --color-gold:         #e9ba63;
 
-  --color-level-n5: #a5c3a7;
-  --color-level-n4: #a7c8df;
-  --color-level-n3: #e2bb87;
-  --color-level-n2: #cdb0df;
-  --color-level-n1: #eca79d;
+  --color-level-n5: #86d3ae;
+  --color-level-n4: #8cc4ee;
+  --color-level-n3: #ecbd74;
+  --color-level-n2: #c9aef0;
+  --color-level-n1: #ff9fab;
 
-  --hero-paper:  #33241c;
-  --hero-ink:    #fff2df;
-  --hero-body:   #ead4bd;
-  --hero-accent: #ffb49a;
-  --hero-veil:   rgb(46 30 22 / 0.95);
+  --hero-paper:  #121c29;
+  --hero-ink:    #f3f7fb;
+  --hero-body:   #c7d2de;
+  --hero-veil:   rgb(13 20 29 / 0.94);
 
-  /* Stroke order: brighter teal so it reads on dark paper */
-  --color-stroke-anim: #6dc4b8;
+  /* Stroke order: brighter vermilion so it reads on dark paper */
+  --color-stroke-anim: #ff947b;
 
   /* Shadows — softer on dark; modal still gets a real one for depth */
-  --shadow-card:        0 1px 0 rgba(0, 0, 0, 0.4), 0 4px 16px rgba(0, 0, 0, 0.3);
-  --shadow-card-raised: 0 12px 40px rgba(0, 0, 0, 0.5);
-  --shadow-modal:       0 16px 50px rgba(0, 0, 0, 0.6);
+  --shadow-card:        0 1px 0 rgba(0, 0, 0, 0.3), 0 12px 32px -12px rgba(0, 0, 0, 0.45);
+  --shadow-card-raised: 0 16px 36px -12px rgba(0, 0, 0, 0.7);
+  --shadow-modal:       0 32px 80px -16px rgba(0, 0, 0, 0.8);
 }
