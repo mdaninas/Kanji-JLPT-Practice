@@ -144,6 +144,39 @@ export function getKanjiMeanings(kanji, language) {
   return meanings?.length ? meanings : kanji.meanings;
 }
 
+/** Lower-case, read katakana as hiragana, and drop the marks inside dictionary readings (た.べる). */
+export function normalizeSearchText(text) {
+  return String(text || '')
+    .normalize('NFKC')
+    .toLowerCase()
+    .replace(/[ァ-ヶ]/g, (char) => String.fromCharCode(char.charCodeAt(0) - 0x60))
+    .replace(/([ぁ-ゖー])[.-]+/g, '$1')
+    .replace(/[.-]+(?=[ぁ-ゖ])/g, '')
+    .trim();
+}
+
+export function buildKanjiSearchEntry(kanji, vocab = []) {
+  const readings = [...kanji.kunReadings, ...kanji.onReadings].map(normalizeSearchText);
+  return {
+    kanji,
+    readings,
+    text: normalizeSearchText([
+      kanji.character,
+      ...kanji.meanings,
+      ...Object.values(kanji.localizedMeanings).flat(),
+      ...readings,
+    ].join(' ')),
+    words: vocab.flatMap(({ word, reading }) => [word, reading]).map(normalizeSearchText),
+  };
+}
+
+/** 0 for the kanji or reading itself, 1 for a partial match, 2 for one of its words, null for no match. */
+export function rankKanjiMatch(entry, query) {
+  if (!query || entry.kanji.character === query || entry.readings.includes(query)) return 0;
+  if (entry.text.includes(query)) return 1;
+  return entry.words.some((word) => word.startsWith(query)) ? 2 : null;
+}
+
 export function vocabSortForLevels(levels) {
   const activeLevels = levels.length > 0 ? levels : LEVELS.map((level) => level.value);
   const activeLevelSet = new Set(activeLevels);

@@ -18,9 +18,12 @@ import { useStudyStats } from './hooks/useStudyStats.js';
 import { useTheme } from './hooks/useTheme.js';
 import { useVocabData } from './hooks/useVocabData.js';
 import {
+  buildKanjiSearchEntry,
   formatText,
   getKanjiMeanings,
   KANJI_SORT_MODES,
+  normalizeSearchText,
+  rankKanjiMatch,
   sampleItems,
   sortKanjiList,
   vocabSortForLevels,
@@ -94,12 +97,21 @@ export default function App() {
       ? selectedLevels.map((l) => LEVEL_LABEL_BY_VALUE[l]).join(', ')
       : t('allLevels');
 
-  const { currentKanji, isKanjiLoading, loadError: kanjiError, levelCounts } = useKanjiData(
+  const { allKanji, currentKanji, isKanjiLoading, loadError: kanjiError, levelCounts } = useKanjiData(
     activeLevelValues,
     activeLevelLabel,
     language,
   );
-  const { vocabByCharacter, isVocabLoading, vocabError } = useVocabData(language, activeLevelValues);
+  // The deck keeps its cards when the level filter changes, so their words stay loaded too
+  const deckKanji = useMemo(() => {
+    const byCharacter = new Map(allKanji.map((kanji) => [kanji.character, kanji]));
+    return selectedKanji.map((character) => byCharacter.get(character)).filter(Boolean);
+  }, [allKanji, selectedKanji]);
+  const vocabLevelKey = LEVELS.map((level) => level.value)
+    .filter((level) => activeLevelValues.includes(level) || deckKanji.some((kanji) => kanji.jlpt === level))
+    .join(',');
+  const vocabLevelValues = useMemo(() => vocabLevelKey.split(',').map(Number), [vocabLevelKey]);
+  const { vocabByCharacter, isVocabLoading, vocabError } = useVocabData(language, vocabLevelValues);
   const {
     progress,
     recordResult,
@@ -117,7 +129,7 @@ export default function App() {
   }, [language]);
 
   useEffect(() => {
-    const timer = setTimeout(() => setDebouncedQuery(query.trim().normalize('NFC').toLowerCase()), 180);
+    const timer = setTimeout(() => setDebouncedQuery(normalizeSearchText(query)), 180);
     return () => clearTimeout(timer);
   }, [query]);
 
@@ -148,15 +160,15 @@ export default function App() {
     return undefined;
   }, [isVocabModalOpen, previewKanjiCharacter, isFlashcardOpen, isStatsOpen, strokeOrderKanji, breakdownKanji]);
 
-  // Drop selected kanji that are no longer in the current level set
+  // Drop selected characters that the collection does not contain
   useEffect(() => {
-    if (isKanjiLoading) return;
-    const currentKanjiSet = new Set(currentKanji.map((k) => k.character));
+    if (isKanjiLoading || allKanji.length === 0) return;
+    const knownKanji = new Set(allKanji.map((k) => k.character));
     setSelectedKanji((current) => {
-      const available = current.filter((character) => currentKanjiSet.has(character));
+      const available = current.filter((character) => knownKanji.has(character));
       return available.length === current.length ? current : available;
     });
-  }, [currentKanji, isKanjiLoading, setSelectedKanji]);
+  }, [allKanji, isKanjiLoading, setSelectedKanji]);
 
   useEffect(() => {
     if (selectedKanji.length === 0) {
@@ -173,50 +185,40 @@ export default function App() {
 
   const vocabOptionsByKanji = useMemo(() => {
     const sorter = vocabSortForLevels(selectedLevels);
+    const activeLevels = new Set(activeLevelValues);
     return new Map(
       currentKanji.map((kanji) => [
         kanji.character,
-        [...(vocabByCharacter.get(kanji.character) || [])].sort(sorter),
+        (vocabByCharacter.get(kanji.character) || [])
+          .filter((vocab) => activeLevels.has(vocab.level))
+          .sort(sorter),
       ]),
     );
-  }, [currentKanji, selectedLevels, vocabByCharacter]);
+  }, [currentKanji, activeLevelValues, selectedLevels, vocabByCharacter]);
 
   const getVocabForKanji = (character) => vocabOptionsByKanji.get(character) || [];
 
-  const selectedStudySet = selectedKanji
-    .map((character) => currentKanji.find((k) => k.character === character))
-    .filter(Boolean)
-    .map((kanji) => ({
-      ...kanji,
-      meanings: getKanjiMeanings(kanji, language),
-      vocab: getVocabForKanji(kanji.character),
-    }));
+  const selectedStudySet = deckKanji.map((kanji) => ({
+    ...kanji,
+    meanings: getKanjiMeanings(kanji, language),
+    vocab: [...(vocabByCharacter.get(kanji.character) || [])].sort(vocabSortForLevels([kanji.jlpt])),
+  }));
 
   const searchableKanji = useMemo(
-    () => currentKanji.map((item) => ({
-      item,
-      searchText: [
-        item.character,
-        ...item.meanings,
-        ...Object.values(item.localizedMeanings).flat(),
-        ...item.kunReadings,
-        ...item.onReadings,
-      ]
-        .join(' ')
-        .normalize('NFC')
-        .toLowerCase(),
-    })),
-    [currentKanji],
+    () => currentKanji.map((kanji) => buildKanjiSearchEntry(kanji, vocabOptionsByKanji.get(kanji.character))),
+    [currentKanji, vocabOptionsByKanji],
   );
 
   const filteredKanji = useMemo(() => {
-    const matched = searchableKanji
-      .filter(({ item, searchText }) => {
-        if (onlyWithVocab && !vocabOptionsByKanji.get(item.character)?.length) return false;
-        return !debouncedQuery || searchText.includes(debouncedQuery);
-      })
-      .map(({ item }) => item);
-    return sortKanjiList(matched, sortMode);
+    const ranks = new Map();
+    searchableKanji.forEach((entry) => {
+      if (onlyWithVocab && !vocabOptionsByKanji.get(entry.kanji.character)?.length) return;
+      const rank = rankKanjiMatch(entry, debouncedQuery);
+      if (rank !== null) ranks.set(entry.kanji, rank);
+    });
+    // Sorting is stable, so the chosen order still holds within each rank
+    return sortKanjiList([...ranks.keys()], sortMode)
+      .sort((first, second) => ranks.get(first) - ranks.get(second));
   }, [searchableKanji, debouncedQuery, sortMode, onlyWithVocab, vocabOptionsByKanji]);
 
   const selectedSet = new Set(selectedKanji);
@@ -508,6 +510,7 @@ export default function App() {
           studySet={selectedStudySet}
           onClose={() => withViewTransition(() => setIsFlashcardOpen(false))}
           onRecordResult={recordResult}
+          onRecordSession={recordSession}
         />
       )}
     </>

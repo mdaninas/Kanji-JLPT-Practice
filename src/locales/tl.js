@@ -133,7 +133,7 @@ export default {
   errorBoundaryMessage: 'Maaaring may sira ang datos sa device. I-reset ito para makapagpatuloy.',
   errorBoundaryReset: 'I-reset ang datos sa device',
   statsLastSession: 'Huling sesyon',
-  statsNoData: 'Wala pang datos. Tapusin ang isang pagsusulit para makita ang istatistika.',
+  statsNoData: 'Wala pang datos. Tapusin ang isang pagsusulit o mga flashcard para makita ang istatistika.',
   statsReset: 'I-reset ang lahat ng progreso',
   statsResetConfirm: 'Burahin ang lahat ng progreso at istatistika ng pag-aaral?',
   statsExport: 'I-export ang progreso',

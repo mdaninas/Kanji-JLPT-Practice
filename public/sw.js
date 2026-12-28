@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'kanji-app-v5';
+const CACHE_VERSION = 'kanji-app-v6';
 const APP_SHELL = [
   '/',
   '/index.html',
@@ -28,6 +28,18 @@ self.addEventListener('activate', (event) => {
     }),
   );
   self.clients.claim();
+});
+
+// Files the page loaded before this worker took over
+self.addEventListener('message', (event) => {
+  if (event.data?.type !== 'CACHE_FILES') return;
+  event.waitUntil(
+    caches.open(CACHE_VERSION).then((cache) => Promise.allSettled(
+      event.data.urls.map(async (url) => {
+        if (!(await cache.match(url))) await cache.add(url);
+      }),
+    )),
+  );
 });
 
 self.addEventListener('fetch', (event) => {

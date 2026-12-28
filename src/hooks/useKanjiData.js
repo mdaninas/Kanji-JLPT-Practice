@@ -53,6 +53,11 @@ export function useKanjiData(activeLevelValues, activeLevelLabel, language) {
     [activeLevelValues, kanjiByLevel],
   );
 
+  const allKanji = useMemo(
+    () => LEVELS.flatMap((level) => kanjiByLevel[level.value] || []),
+    [kanjiByLevel],
+  );
+
   const levelCounts = useMemo(() => {
     const counts = {};
     LEVELS.forEach((level) => {
@@ -61,5 +66,5 @@ export function useKanjiData(activeLevelValues, activeLevelLabel, language) {
     return counts;
   }, [kanjiByLevel]);
 
-  return { currentKanji, isKanjiLoading, loadError, levelCounts };
+  return { allKanji, currentKanji, isKanjiLoading, loadError, levelCounts };
 }

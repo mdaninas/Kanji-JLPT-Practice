@@ -3,31 +3,52 @@ import { LEVEL_LABEL_BY_VALUE } from '../constants.js';
 import { useFocusTrap } from '../hooks/useFocusTrap.js';
 import { SpeakerButton } from './ReadingLines.jsx';
 
-export function FlashcardMode({ t, studySet, onClose, onRecordResult }) {
+export function FlashcardMode({ t, studySet, onClose, onRecordResult, onRecordSession }) {
   const [index, setIndex] = useState(0);
   const [flipped, setFlipped] = useState(false);
   const [done, setDone] = useState(false);
   const [scores, setScores] = useState({});
+  const answeredRef = useRef([]);
   const cardRef = useRef(null);
   const modalRef = useFocusTrap(true, { initialFocusRef: cardRef });
 
   const current = studySet[index];
   const total = studySet.length;
 
+  const recordSession = useCallback(() => {
+    const answered = answeredRef.current;
+    if (answered.length === 0) return;
+    answeredRef.current = [];
+    onRecordSession(
+      answered.map(({ character, jlpt }) => ({ id: character, answer: true, jlpt })),
+      Object.fromEntries(answered.map(({ character, correct }) => [character, correct])),
+    );
+  }, [onRecordSession]);
+
+  // Closing early still counts the cards answered so far
+  useEffect(() => recordSession, [recordSession]);
+
+  // The answer buttons disappear after each card, so bring focus back to the card
+  useEffect(() => {
+    if (!done) cardRef.current?.focus();
+  }, [index, done]);
+
   const goNext = useCallback(() => {
     if (index + 1 >= total) {
+      recordSession();
       setDone(true);
     } else {
       setIndex((i) => i + 1);
       setFlipped(false);
     }
-  }, [index, total]);
+  }, [index, total, recordSession]);
 
   const handleAnswer = useCallback(
     (correct) => {
       if (!flipped) return;
       setScores((prev) => ({ ...prev, [current.character]: correct }));
       onRecordResult(current.character, correct);
+      answeredRef.current.push({ character: current.character, jlpt: current.jlpt, correct });
       goNext();
     },
     [flipped, current, onRecordResult, goNext],
@@ -47,6 +68,8 @@ export function FlashcardMode({ t, studySet, onClose, onRecordResult }) {
       if (tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA') return;
       if (e.key === 'Escape') { onClose(); return; }
       if (e.key === ' ' || e.key === 'Enter') {
+        // A focused button handles its own press
+        if (e.target?.closest?.('button')) return;
         e.preventDefault();
         if (done) { handleRestart(); return; }
         if (!flipped) { setFlipped(true); return; }
@@ -97,7 +120,7 @@ export function FlashcardMode({ t, studySet, onClose, onRecordResult }) {
                 {t('flashcardPractice')}: {Object.values(scores).filter((v) => !v).length}
               </span>
             </div>
-            <button type="button" className="primaryButton" onClick={handleRestart}>
+            <button type="button" className="primaryButton" onClick={handleRestart} autoFocus>
               {t('flashcardRestart')}
             </button>
           </div>

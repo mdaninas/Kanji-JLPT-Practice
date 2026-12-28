@@ -133,7 +133,7 @@ export default {
   errorBoundaryMessage: 'Dữ liệu trên thiết bị có thể đã bị lỗi. Hãy đặt lại dữ liệu để tiếp tục.',
   errorBoundaryReset: 'Đặt lại dữ liệu trên thiết bị',
   statsLastSession: 'Lần kiểm tra gần nhất',
-  statsNoData: 'Chưa có dữ liệu. Hãy hoàn thành một bài kiểm tra để xem thống kê.',
+  statsNoData: 'Chưa có dữ liệu. Hãy hoàn thành một bài kiểm tra hoặc bộ thẻ ghi nhớ để xem thống kê.',
   statsReset: 'Đặt lại toàn bộ tiến độ',
   statsResetConfirm: 'Bạn có muốn xóa toàn bộ tiến độ và thống kê học tập không?',
   statsExport: 'Xuất tiến độ',
