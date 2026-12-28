@@ -6,9 +6,9 @@
 赤い,あかい,Merah
 明い,あかるい,Terang
 秋,あき,Musim Gugur
-開く,あく,Membuka
+開く,あく,Terbuka
 開ける,あける,Membuka
-上げる,あげる,Meningkatkan
+上げる,あげる,"Menaikkan, memberikan"
 朝,あさ,Pagi
 朝御飯,あさごはん,Sarapan
 あさって,あさって,Besok
@@ -24,15 +24,15 @@
 熱い,あつい,Panas
 厚い,あつい,Tebal
 あっち,あっち,Sana
-後,あと,Setelah
+後,あと,"Setelah, nanti"
 あなた,あなた,Anda
-兄,あに,Kakak
-姉,あね,Kakak
+兄,あに,Kakak laki-laki
+姉,あね,Kakak perempuan
 あの,あの,Itu
 あの,あの,Itu
 アパート,アパート,Apartemen
 あびる,あびる,Abiru
-危ない,あぶない,Bahaya
+危ない,あぶない,Berbahaya
 甘い,あまい,Manis
 あまり,あまり,Sedikit
 雨,あめ,Hujan
@@ -46,7 +46,7 @@
 よい,いい,Baik
 よい,よい,Baik
 いいえ,いいえ,Tidak
-言う,いう,Mengatakan
+言う,いう,"Mengatakan, berkata"
 家,いえ,Rumah
 いかが,いかが,Bagaimana?
 行く,いく,Pergi
@@ -56,36 +56,36 @@
 医者,いしゃ,Dokter
 いす,いす,kursi
 忙しい,いそがしい,Sibuk
-痛い,いたい,Sakit
+痛い,いたい,"Sakit, nyeri"
 一,いち,Satu
 一日,いちにち,Satu hari
 いちばん,いちばん,Yang terbaik
 いつ,いつ,Kapan
-五日,いつか,Lima hari
+五日,いつか,"Tanggal 5, lima hari"
 一緒,いっしょ,Bersama
-五つ,いつつ,Lima
+五つ,いつつ,Lima (benda)
 いつも,いつも,Selalu
 犬,いぬ,Anjing
 今,いま,Sekarang
 意味,いみ,Makna
-妹,いもうと,Kakak perempuan
-嫌,いや,Tidak suka
+妹,いもうと,Adik perempuan
+嫌,いや,"Tidak suka, tidak mau"
 入口,いりぐち,Pintu masuk
-居る,いる,Ada
-要る,いる,Perlu
+居る,いる,Ada (makhluk hidup)
+要る,いる,Memerlukan
 入れる,いれる,Memasukkan
 色,いろ,Warna
 いろいろ,いろいろ,Berbagai macam
 上,うえ,Atas
 後ろ,うしろ,Belakang
-薄い,うすい,Tipis
-歌,うた,Nyanyian
+薄い,うすい,"Tipis, encer"
+歌,うた,Lagu
 歌う,うたう,Bernyanyi
 生まれる,うまれる,Lahir
 海,うみ,Laut
 売る,うる,Menjual
-煩い,うるさい,Mengganggu
-上着,うわぎ,Baju
+煩い,うるさい,"Berisik, mengganggu"
+上着,うわぎ,"Jaket, pakaian luar"
 絵,え,Gambar
 映画,えいが,Film
 映画館,えいがかん,Bioskop
@@ -98,14 +98,14 @@
 多い,おおい,Banyak
 大きい,おおきい,Besar
 大きな,おおきな,Besar
-大勢,おおぜい,Banyak
+大勢,おおぜい,Banyak orang
 お母さん,おかあさん,Ibu
 お菓子,おかし,Makanan manis
 お金,おかね,Uang
 起きる,おきる,Bangun
 置く,おく,Meletakkan
-奥さん,おくさん,Ibu
-お酒,おさけ,Minuman keras
+奥さん,おくさん,Istri (orang lain)
+お酒,おさけ,"Minuman beralkohol, sake"
 お皿,おさら,Piring
 伯父,おじいさん,Paman
 叔父,おじいさん,Paman
@@ -117,54 +117,54 @@
 お茶,おちゃ,Teh
 お手洗い,おてあらい,Toilet
 お父さん,おとうさん,Ayah
-弟,おとうと,Kakak laki-laki
+弟,おとうと,Adik laki-laki
 男,おとこ,Pria
 男の子,おとこのこ,Anak laki-laki
-一昨日,おととい,Kemarin
-一昨年,おととし,Tahun lalu
-大人,おとな,Dewasa
+一昨日,おととい,"Kemarin lusa, dua hari lalu"
+一昨年,おととし,Dua tahun lalu
+大人,おとな,Orang dewasa
 おなか,おなか,Perut
 同じ,おなじ,Sama
-お兄さん,おにいさん,Kakak
-お姉さん,おねえさん,Kakak
+お兄さん,おにいさん,Kakak laki-laki
+お姉さん,おねえさん,Kakak perempuan
 おばあさん,おばあさん,Nenek
-伯母さん,おばさん,Nenek
-叔母さん,おばさん,Tante
-お風呂,おふろ,Mandi
-お弁当,おべんとう,Kotak makan siang
-覚える,おぼえる,Mengingat
+伯母さん,おばさん,Bibi (kakak ayah atau ibu)
+叔母さん,おばさん,"Bibi, tante (adik ayah atau ibu)"
+お風呂,おふろ,"Mandi berendam, bak mandi"
+お弁当,おべんとう,Bekal makanan (bento)
+覚える,おぼえる,"Menghafal, mengingat"
 おまわりさん,おまわりさん,Polisi
 重い,おもい,Berat
 おもしろい,おもしろい,Lucu
 泳ぐ,およぐ,Berenang
-降りる,おりる,Turun
+降りる,おりる,Turun (dari kendaraan)
 終る,おわる,Berakhir
 音楽,おんがく,Musik
 女,おんな,Wanita
 女の子,おんなのこ,Anak perempuan
-外国,がいこく,Asing
+外国,がいこく,Luar negeri
 外国人,がいこくじん,Orang asing
 会社,かいしゃ,Perusahaan
 階段,かいだん,Tangga
 買い物,かいもの,Belanja
 買う,かう,Membeli
 返す,かえす,Mengembalikan
-帰る,かえる,Kembali
+帰る,かえる,Pulang
 かかる,かかる,Membebankan
 かぎ,かぎ,Kunci
 書く,かく,Menulis
-学生,がくせい,Siswa
+学生,がくせい,"Pelajar, mahasiswa"
 かける,かける,Memakai
 傘,かさ,Payung
-貸す,かす,Menyewakan
+貸す,かす,Meminjamkan
 風,かぜ,Angin
-風邪,かぜ,Pilek
+風邪,かぜ,"Masuk angin, pilek"
 家族,かぞく,Keluarga
-方,かた,Cara
+方,かた,"Arah, cara, orang (sopan)"
 学校,がっこう,Sekolah
 カップ,カップ,Gelas
-家庭,かてい,Keluarga
-角,かど,Sudut
+家庭,かてい,"Rumah tangga, keluarga"
+角,かど,"Sudut, tikungan"
 かばん,かばん,Tas
 花瓶,かびん,Vas
 紙,かみ,Kertas
@@ -179,17 +179,17 @@
 川,かわ,Sungai
 河,かわ,Sungai
 かわいい,かわいい,Lucu
-漢字,かんじ,Hanzi
-木,き,Kayu
+漢字,かんじ,Kanji
+木,き,"Pohon, kayu"
 黄色,きいろ,Kuning
 黄色い,きいろい,Kuning
-消える,きえる,Hilang
-聞く,きく,Mendengar
+消える,きえる,"Padam, menghilang"
+聞く,きく,"Mendengar, bertanya"
 北,きた,Utara
 ギター,ギター,Gitar
 汚い,きたない,Kotor
 喫茶店,きっさてん,Kafe
-切手,きって,Stempel
+切手,きって,Prangko
 切符,きっぷ,Tiket
 昨日,きのう,Kemarin
 九,きゅう,Sembilan
@@ -198,9 +198,9 @@
 牛乳,ぎゅうにゅう,Susu
 今日,きょう,Hari ini
 教室,きょうしつ,Kelas
-兄弟,きょうだい,Saudara
+兄弟,きょうだい,Saudara kandung
 去年,きょねん,Tahun lalu
-嫌い,きらい,Tidak suka
+嫌い,きらい,"Benci, tidak suka"
 切る,きる,Memotong
 着る,きる,Mengenakan
 きれい,きれい,Cantik
@@ -222,7 +222,7 @@
 靴下,くつした,Kaos kaki
 国,くに,Negara
 曇り,くもり,Berawan
-曇る,くもる,Berkabut
+曇る,くもる,Menjadi mendung
 暗い,くらい,Gelap
 クラス,クラス,Kelas
 グラム,グラム,Gram
@@ -232,36 +232,36 @@
 黒い,くろい,Hitam
 警官,けいかん,Polisi
 今朝,けさ,Pagi ini
-消す,けす,Menghapus
-結構,けっこう,Lumayan
-結婚,けっこん,Menikah
+消す,けす,"Menghapus, mematikan"
+結構,けっこう,"Cukup, lumayan, bagus"
+結婚,けっこん,Pernikahan
 月曜日,げつようび,Senin
-玄関,げんかん,Pintu masuk
-元気,げんき,Sehat
+玄関,げんかん,"Pintu depan, serambi masuk"
+元気,げんき,"Sehat, bersemangat"
 五,ご,Lima
 公園,こうえん,Taman
 交差点,こうさてん,Persimpangan
 紅茶,こうちゃ,Teh hitam
-交番,こうばん,Kantor Operasional
+交番,こうばん,Pos polisi
 声,こえ,Suara
 コート,コート,Lapangan
 コーヒー,コーヒー,Kopi
 ここ,ここ,Di sini
-午後,ごご,Sore
-九日,ここのか,9
-九つ,ここのつ,Sembilan
-午前,ごぜん,Pagi
+午後,ごご,Siang (setelah pukul 12)
+九日,ここのか,"Tanggal 9, sembilan hari"
+九つ,ここのつ,Sembilan (benda)
+午前,ごぜん,Pagi (sebelum pukul 12)
 答える,こたえる,Menjawab
 こちら,こちら,Di sini
 こっち,こっち,Di sini
 コップ,コップ,Gelas
 今年,ことし,Tahun ini
-言葉,ことば,Kata
-子供,こども,Anak-anak
+言葉,ことば,"Kata, bahasa"
+子供,こども,Anak
 この,この,Ini
-御飯,ごはん,Makan
+御飯,ごはん,"Nasi, makanan"
 コピーする,コピーする,Menyalin
-困る,こまる,Sulit
+困る,こまる,"Kesulitan, bingung"
 これ,これ,Ini
 今月,こんげつ,Bulan ini
 今週,こんしゅう,Minggu ini
@@ -270,21 +270,21 @@
 さあ,さあ,Baiklah
 財布,さいふ,Dompet
 魚,さかな,Ikan
-先,さき,Pertama
-咲く,さく,Meletus
-作文,さくぶん,Menulis esai
-差す,さす,Memberikan
+先,さき,"Depan, lebih dulu, ujung"
+咲く,さく,Mekar
+作文,さくぶん,"Karangan, esai"
+差す,さす,"Bersinar, membuka (payung)"
 雑誌,ざっし,Majalah
 砂糖,さとう,Gula
 寒い,さむい,Dingin
-さ来年,さらいねん,Tahun depan
+さ来年,さらいねん,Dua tahun lagi
 三,さん,Tiga
 散歩,さんぽ,Jalan-jalan
 四,し,Empat
 四,よん,Empat
 塩,しお,Garam
 しかし,しかし,Namun
-時間,じかん,Waktu
+時間,じかん,"Waktu, jam"
 仕事,しごと,Pekerjaan
 辞書,じしょ,Kamus
 静か,しずか,Tenang
@@ -295,11 +295,11 @@
 自転車,じてんしゃ,Sepeda
 自動車,じどうしゃ,Mobil
 死ぬ,しぬ,Meninggal
-字引,じびき,Kata kunci
+字引,じびき,Kamus
 自分,じぶん,Diri sendiri
-閉まる,しまる,Tutup
+閉まる,しまる,Tertutup
 閉める,しめる,Menutup
-締める,しめる,Menutup
+締める,しめる,"Mengikat, mengencangkan"
 じゃ,じゃ,Oke
 じゃ,じゃあ,Oke
 じゃあ,じゃ,Baiklah
@@ -311,15 +311,15 @@
 授業,じゅぎょう,Pelajaran
 宿題,しゅくだい,Tugas rumah
 上手,じょうず,Mahir
-丈夫,じょうぶ,Tahan lama
+丈夫,じょうぶ,"Kuat, sehat"
 しょうゆ,しょうゆ,Kecap
-食堂,しょくどう,Kantin
+食堂,しょくどう,"Kantin, ruang makan"
 知る,しる,Mengetahui
 白,しろ,Putih
 白い,しろい,Putih
-新聞,しんぶん,Berita
+新聞,しんぶん,Koran
 水曜日,すいようび,Rabu
-吸う,すう,Menghisap
+吸う,すう,"Mengisap, menghirup"
 スカート,スカート,Rok
 好き,すき,Suka
 少ない,すくない,Sedikit
@@ -330,22 +330,22 @@
 スプーン,スプーン,Sendok
 スポーツ,スポーツ,Olahraga
 ズボン,ズボン,Celana
-住む,すむ,Tempat tinggal
+住む,すむ,"Tinggal, bertempat tinggal"
 スリッパ,スリッパ,Sandal
 する,する,melakukan
 座る,すわる,Duduk
-背,せ,Punggung
-生徒,せいと,Siswa
+背,せ,"Punggung, tinggi badan"
+生徒,せいと,"Murid, siswa"
 セーター,セーター,Kaus
 せっけん,せっけん,Sabun
-背広,せびろ,Jas formal
+背広,せびろ,"Jas, setelan"
 狭い,せまい,Sempit
 ゼロ,ゼロ,Nol
 千,せん,Seribu
 先月,せんげつ,Bulan lalu
 先週,せんしゅう,Minggu lalu
 先生,せんせい,Guru
-洗濯,せんたく,Mencuci
+洗濯,せんたく,Mencuci pakaian
 全部,ぜんぶ,Semua
 掃除,そうじ,Membersihkan
 そうして,そうして,Dengan demikian
@@ -364,52 +364,52 @@
 それでは,それでは,Baiklah
 大学,だいがく,Universitas
 大使館,たいしかん,Kedutaan Besar
-大丈夫,だいじょうぶ,Oke
-大好き,だいすき,Sangat disukai
+大丈夫,だいじょうぶ,"Tidak apa-apa, baik-baik saja"
+大好き,だいすき,Sangat suka
 大切,たいせつ,Penting
 台所,だいどころ,Dapur
 たいへん,たいへん,Sangat
 たいへん,たいへん,Sangat
-高い,たかい,Tinggi
+高い,たかい,"Tinggi, mahal"
 たくさん,たくさん,Banyak
 タクシー,タクシー,Taksi
-出す,だす,Melepaskan
+出す,だす,"Mengeluarkan, menyerahkan"
 立つ,たつ,Berdiri
 たて,たて,Vertikal
 建物,たてもの,Bangunan
 楽しい,たのしい,Menyenangkan
-頼む,たのむ,Mohon
+頼む,たのむ,"Meminta, memesan"
 たばこ,たばこ,Rokok
 たぶん,たぶん,Mungkin
 食べ物,たべもの,Makanan
 食べる,たべる,Makan
 卵,たまご,Telur
 誰,だれ,Siapa
-誰,だれか,Siapa
+誰,だれか,Seseorang
 誕生日,たんじょうび,Ulang Tahun
 だんだん,だんだん,Sedikit demi sedikit
 小さい,ちいさい,Kecil
 小さな,ちいさな,Kecil
 近い,ちかい,Dekat
-違う,ちがう,Tidak
-近く,ちかく,Dekat
-地下鉄,ちかてつ,Metro
+違う,ちがう,"Berbeda, salah"
+近く,ちかく,"Dekat, sekitar"
+地下鉄,ちかてつ,Kereta bawah tanah
 地図,ちず,Peta
 茶色,ちゃいろ,Cokelat
 ちゃわん,ちゃわん,Cawan
 ちょうど,ちょうど,Tepat
 ちょっと,ちょっと,Sedikit
-一日,ついたち,Satu hari
+一日,ついたち,Tanggal 1
 使う,つかう,Menggunakan
 疲れる,つかれる,Lelah
 次,つぎ,Berikutnya
-着く,つく,Mendapatkan
+着く,つく,"Tiba, sampai"
 机,つくえ,Meja
 作る,つくる,Membuat
 つける,つける,Menempelkan
-勤める,つとめる,Bekerja keras
+勤める,つとめる,Bekerja (di suatu tempat)
 つまらない,つまらない,membosankan
-冷たい,つめたい,Dingin
+冷たい,つめたい,Dingin (saat disentuh)
 強い,つよい,Kuat
 手,て,Tangan
 テープ,テープ,Kaset
@@ -418,15 +418,15 @@
 出かける,でかける,Pergi keluar
 手紙,てがみ,Surat
 できる,できる,Bisa
-出口,でぐち,Keluar
+出口,でぐち,Pintu keluar
 テスト,テスト,Uji
 では,では,Baiklah
 デパート,デパート,Department store
 でも,でも,Namun
-出る,でる,Muncul
+出る,でる,"Keluar, muncul"
 テレビ,テレビ,Televisi
 天気,てんき,Cuaca
-電気,でんき,Listrik
+電気,でんき,"Listrik, lampu"
 電車,でんしゃ,Kereta
 電話,でんわ,Telepon
 戸,と,Pintu
@@ -438,39 +438,39 @@
 動物,どうぶつ,Hewan
 どうも,どうも,Halo
 遠い,とおい,Jauh
-十日,とおか,Sepuluh hari
-時々,ときどき,Sesekali
-時計,とけい,Jam
+十日,とおか,"Tanggal 10, sepuluh hari"
+時々,ときどき,Kadang-kadang
+時計,とけい,Jam (penunjuk waktu)
 どこ,どこ,Di mana
-所,ところ,Departemen
-年,とし,Tahun
+所,ところ,Tempat
+年,とし,"Tahun, umur"
 図書館,としょかん,Perpustakaan
 どちら,どちら,Mana
 どっち,どっち,Mana
 とても,とても,Sangat
 どなた,どなた,Siapa
-隣,となり,Tetangga
+隣,となり,"Sebelah, tetangga"
 どの,どの,Mana
 飛ぶ,とぶ,Terbang
 止まる,とまる,Berhenti
 友達,ともだち,Teman
 土曜日,どようび,Sabtu
 鳥,とり,Burung
-とり肉,とりにく,Ayam
+とり肉,とりにく,Daging ayam
 取る,とる,Mengambil
-撮る,とる,Mengambil
+撮る,とる,"Memotret, merekam"
 どれ,どれ,Berapa
 ナイフ,ナイフ,Pisau
-中,なか,Tengah
+中,なか,"Dalam, di dalam"
 長い,ながい,Panjang
-鳴く,なく,Berbunyi (hewan)
-無くす,なくす,Tidak ada
+鳴く,なく,"Berkicau, bersuara (hewan)"
+無くす,なくす,"Menghilangkan, kehilangan"
 なぜ,なぜ,Mengapa
 夏,なつ,Musim panas
 夏休み,なつやすみ,Liburan musim panas
 など,など,dan lain-lain
-七つ,ななつ,Tujuh
-七日,なのか,Tujuh hari
+七つ,ななつ,Tujuh (benda)
+七日,なのか,"Tanggal 7, tujuh hari"
 名前,なまえ,Nama
 習う,ならう,Belajar
 並ぶ,ならぶ,Berbaris
@@ -479,7 +479,7 @@
 何,なん,Apa
 何,なに,Apa
 二,に,Dua
-賑やか,にぎやか,Meriah
+賑やか,にぎやか,"Ramai, meriah"
 肉,にく,Daging
 西,にし,Barat
 日曜日,にちようび,Minggu
@@ -487,15 +487,15 @@
 ニュース,ニュース,Berita
 庭,にわ,Taman
 脱ぐ,ぬぐ,Melepas
-温い,ぬるい,Hangat
+温い,ぬるい,Suam-suam kuku
 ネクタイ,ネクタイ,Dasinya
 猫,ねこ,Kucing
 寝る,ねる,Tidur
 ノート,ノート,Catatan
-登る,のぼる,Naik
+登る,のぼる,"Mendaki, memanjat"
 飲み物,のみもの,Minuman
 飲む,のむ,Minum
-乗る,のる,Naik
+乗る,のる,Naik (kendaraan)
 歯,は,Gigi
 パーティー,パーティー,Pesta
 はい,はい,Ya
@@ -507,8 +507,8 @@
 橋,はし,Jembatan
 はし,はし,Akhir
 始まる,はじまる,Dimulai
-初め,はじめ,Awal
-始め,はじめ,Mulai
+初め,はじめ,"Awal, permulaan"
+始め,はじめ,"Awal, permulaan"
 初めて,はじめて,Pertama kali
 走る,はしる,Berlari
 バス,バス,Bus
@@ -516,17 +516,17 @@
 二十歳,はたち,Dua puluh tahun
 働く,はたらく,Bekerja
 八,はち,Delapan
-二十日,はつか,Dua puluh hari
+二十日,はつか,"Tanggal 20, dua puluh hari"
 花,はな,Bunga
 鼻,はな,Hidung
-話,はなし,Percakapan
+話,はなし,"Pembicaraan, cerita"
 話す,はなす,Berbicara
-早い,はやい,Cepat
-速い,はやい,Cepat
+早い,はやい,"Cepat (waktu), awal"
+速い,はやい,Cepat (gerakan)
 春,はる,Musim semi
 貼る,はる,Menempelkan
 晴れ,はれ,Cerah
-晴れる,はれる,Cuaca cerah
+晴れる,はれる,Menjadi cerah
 半,はん,Setengah
 晩,ばん,Malam
 パン,パン,Roti
@@ -535,54 +535,54 @@
 晩御飯,ばんごはん,Makan malam
 半分,はんぶん,Setengah
 東,ひがし,Timur
-引く,ひく,Menarik
-弾く,ひく,Menembak
-低い,ひくい,rendah
+引く,ひく,"Menarik, mengurangi"
+弾く,ひく,Memainkan (alat musik petik atau piano)
+低い,ひくい,Rendah
 飛行機,ひこうき,Pesawat terbang
 左,ひだり,Kiri
 人,ひと,Orang
-一つ,ひとつ,Satu
-一月,ひとつき,Januari
+一つ,ひとつ,Satu (benda)
+一月,ひとつき,Satu bulan
 一人,ひとり,Satu orang
 暇,ひま,Waktu luang
 百,ひゃく,Seratus
 病院,びょういん,Rumah sakit
-病気,びょうき,Penyakit
+病気,びょうき,"Penyakit, sakit"
 昼,ひる,Siang
 昼御飯,ひるごはん,Makan siang
-広い,ひろい,Luas
+広い,ひろい,"Luas, lebar"
 フィルム,フィルム,Film
 封筒,ふうとう,Amplop
 プール,プール,Kolam
 フォーク,フォーク,Garpu
-吹く,ふく,Berangin
+吹く,ふく,"Bertiup, meniup"
 服,ふく,Pakaian
-二つ,ふたつ,Dua
+二つ,ふたつ,Dua (benda)
 豚肉,ぶたにく,Daging babi
 二人,ふたり,Dua orang
-二日,ふつか,Dua hari
-太い,ふとい,Tebal
+二日,ふつか,"Tanggal 2, dua hari"
+太い,ふとい,"Tebal, gemuk"
 冬,ふゆ,Musim dingin
-降る,ふる,Membentuk
-古い,ふるい,Bekas
+降る,ふる,"Turun (hujan, salju)"
+古い,ふるい,"Lama, tua (benda)"
 ふろ,ふろ,Mandi air panas
-文章,ぶんしょう,Artikel
+文章,ぶんしょう,"Kalimat, tulisan"
 ページ,ページ,Halaman
-下手,へた,Kurang
+下手,へた,Tidak mahir
 ベッド,ベッド,Tempat tidur
 ペット,ペット,Hewan peliharaan
 部屋,へや,Kamar
-辺,へん,Tepi
+辺,へん,Daerah sekitar
 ペン,ペン,Pulpen
 勉強,べんきょう,Belajar
-便利,べんり,Mudah
+便利,べんり,"Praktis, berguna"
 帽子,ぼうし,Topi
 ボールペン,ボールペン,Pulpen
 ほか,ほか,Lainnya
 ポケット,ポケット,Saku
-欲しい,ほしい,Inginkan
+欲しい,ほしい,Menginginkan
 ポスト,ポスト,Pos
-細い,ほそい,Sempit
+細い,ほそい,"Kurus, tipis, sempit"
 ボタン,ボタン,Tombol
 ホテル,ホテル,Hotel
 本,ほん,Buku
@@ -596,39 +596,39 @@
 毎年,まいねん,Setiap tahun
 毎年,まいとし,Setiap tahun
 毎晩,まいばん,Setiap malam
-前,まえ,Sebelum
-曲る,まがる,Melengkung
+前,まえ,"Depan, sebelum"
+曲る,まがる,"Berbelok, membengkok"
 まずい,まずい,Tidak enak
 また,また,Juga
 まだ,まだ,Masih
-町,まち,Desa
+町,まち,Kota kecil
 待つ,まつ,Menunggu
 まっすぐ,まっすぐ,Lurus
 マッチ,マッチ,korek api
 窓,まど,Jendela
 丸い,まるい,Bulat
 円い,まるい,Bulat
-万,まん,Puluh ribu
-万年筆,まんねんひつ,Pulpen
-磨く,みがく,Menyempurnakan
+万,まん,Sepuluh ribu
+万年筆,まんねんひつ,Pena tinta (fountain pen)
+磨く,みがく,"Menggosok, menyikat"
 右,みぎ,Kanan
-短い,みじかい,Singkat
+短い,みじかい,Pendek
 水,みず,Air
 店,みせ,Toko
-見せる,みせる,Menampilkan
+見せる,みせる,Memperlihatkan
 道,みち,Jalan
-三日,みっか,Tiga hari
-三つ,みっつ,Tiga
+三日,みっか,"Tanggal 3, tiga hari"
+三つ,みっつ,Tiga (benda)
 緑,みどり,Hijau
 皆さん,みなさん,Semua orang
 南,みなみ,Selatan
 耳,みみ,Telinga
 見る 観る,みる,"Melihat, Menonton"
 みんな,みんな,Semua
-六日,むいか,Hari keenam
-向こう,むこう,Sisi lain
+六日,むいか,"Tanggal 6, enam hari"
+向こう,むこう,"Seberang, sisi sana"
 難しい,むずかしい,Sulit
-六つ,むっつ,Enam
+六つ,むっつ,Enam (benda)
 村,むら,Desa
 目,め,Mata
 メートル,メートル,Meter
@@ -636,34 +636,34 @@
 もう,もう,Sudah
 もう一度,もういちど,Sekali lagi
 木曜日,もくようび,Kamis
-持つ,もつ,Memiliki
+持つ,もつ,"Memegang, membawa, memiliki"
 もっと,もっと,Lebih
 物,もの,Barang
 門,もん,Gerbang
-問題,もんだい,Masalah
-八百屋,やおや,Toko kelontong
+問題,もんだい,"Masalah, soal"
+八百屋,やおや,Toko sayur
 野菜,やさい,Sayuran
 易しい,やさしい,Mudah
 安い,やすい,Murah
-休み,やすみ,Libur
-休む,やすむ,Istirahat
-八つ,やっつ,Delapan
+休み,やすみ,"Libur, istirahat"
+休む,やすむ,"Beristirahat, tidak masuk"
+八つ,やっつ,Delapan (benda)
 山,やま,Gunung
 やる,やる,Melakukan
-夕方,ゆうがた,Sore
+夕方,ゆうがた,"Sore, senja"
 夕飯,ゆうはん,Makan malam
 郵便局,ゆうびんきょく,Kantor Pos
-昨夜,ゆうべ,Kemarin malam
+昨夜,ゆうべ,Tadi malam
 有名,ゆうめい,Terkenal
 雪,ゆき,Salju
 行く,ゆく,Pergi
 ゆっくりと,ゆっくりと,Pelan-pelan
-八日,ようか,Tanggal 8
-洋服,ようふく,Pakaian
+八日,ようか,"Tanggal 8, delapan hari"
+洋服,ようふく,Pakaian gaya Barat
 よく,よく,Baik
-横,よこ,Samping
-四日,よっか,Empat hari
-四つ,よっつ,Empat
+横,よこ,"Samping, sisi"
+四日,よっか,"Tanggal 4, empat hari"
+四つ,よっつ,Empat (benda)
 呼ぶ,よぶ,Memanggil
 読む,よむ,Membaca
 夜,よる,Malam
@@ -675,9 +675,9 @@
 ラジカセ,ラジカセ,Radio
 ラジオカセット,ラジオカセット,Kaset radio
 りっぱ,りっぱ,Hebat
-留学生,りゅうがくせい,Mahasiswa Asing
+留学生,りゅうがくせい,Mahasiswa asing
 両親,りょうしん,Orang tua
-料理,りょうり,Masakan
+料理,りょうり,"Masakan, memasak"
 旅行,りょこう,Perjalanan
 零,れい,Nol
 冷蔵庫,れいぞうこ,Kulkas
@@ -688,12 +688,12 @@
 六,ろく,Enam
 ワイシャツ,ワイシャツ,Wai Shirt
 若い,わかい,Muda
-分かる,わかる,Saya mengerti
+分かる,わかる,"Mengerti, memahami"
 忘れる,わすれる,Lupa
 私,わたくし,Saya
 私,わたし,Saya
-渡す,わたす,Memberikan
-渡る,わたる,Melewati
+渡す,わたす,Menyerahkan
+渡る,わたる,Menyeberang
 悪い,わるい,Buruk
 より,より,Lebih
 より,ほう,Lebih
