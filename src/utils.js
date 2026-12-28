@@ -354,6 +354,9 @@ export function classifyQuizError(error, data, httpStatus = 0) {
   if (data.code === 'anthropic_overloaded') {
     return 'quizErrorOverloaded';
   }
+  if (data.code === 'daily_limit_exceeded') {
+    return 'quizErrorDailyLimit';
+  }
   if (httpStatus === 429 || data.code === 'rate_limited' || (error?.message || '').includes('429')) {
     return 'quizErrorRateLimit';
   }

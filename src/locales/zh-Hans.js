@@ -34,6 +34,7 @@ export default {
   quizErrorAnthropicAuth: 'Anthropic 拒绝了 API 密钥。请检查 ANTHROPIC_API_KEY 的值。',
   quizErrorAnthropicPermission: '当前 API 密钥无权访问所选模型。',
   quizErrorAnthropicModel: '所选模型不可用。请更换模型或更新 ANTHROPIC_MODEL。',
+  quizErrorDailyLimit: '今天的测验次数已用完，请明天再试。',
   quizErrorRateLimit: 'API 请求过于频繁。请稍后重试。',
   quizErrorRateLimitRetry: '请求过于频繁。请在 {seconds} 秒后重试。',
   quizErrorTimeout: '请求超时。请重试。',

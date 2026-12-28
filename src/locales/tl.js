@@ -34,6 +34,7 @@ export default {
   quizErrorAnthropicAuth: 'Tinanggihan ng Anthropic ang API key. Suriin ang ANTHROPIC_API_KEY.',
   quizErrorAnthropicPermission: 'Walang pahintulot ang API key na gamitin ang napiling modelo.',
   quizErrorAnthropicModel: 'Hindi magamit ang napiling modelo. Pumili ng iba o palitan ang ANTHROPIC_MODEL.',
+  quizErrorDailyLimit: 'Naabot na ang limitasyon ng quiz ngayong araw. Subukang muli bukas.',
   quizErrorRateLimit: 'Napakaraming kahilingan sa API. Maghintay sandali at subukang muli.',
   quizErrorRateLimitRetry: 'Napakaraming kahilingan. Subukang muli pagkalipas ng {seconds} segundo.',
   quizErrorTimeout: 'Lumampas sa oras ang kahilingan. Subukang muli.',

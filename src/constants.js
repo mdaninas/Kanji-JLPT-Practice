@@ -10,7 +10,7 @@ export const MAX_RANDOM_VOCAB_PER_KANJI = 3;
 export const QUIZ_QUESTION_COUNT = 10;
 export const QUIZ_PROMPT_VERSION = 2;
 
-export { DEFAULT_QUIZ_MODEL, QUIZ_MODELS, isSupportedQuizModel, migrateQuizModelId } from './quizModels.js';
+export { DEFAULT_QUIZ_MODEL, DEFAULT_QUIZ_MODELS, QUIZ_MODELS, isSupportedQuizModel, migrateQuizModelId } from './quizModels.js';
 
 export const SRS_INTERVALS_DAYS = [0, 1, 3, 7, 14, 30];
 
@@ -130,6 +130,7 @@ export const TEXT = {
     quizErrorAnthropicAuth: 'API key Anthropic ditolak. Cek ulang value ANTHROPIC_API_KEY di Vercel.',
     quizErrorAnthropicPermission: 'API key Anthropic tidak punya akses ke model yang dipilih.',
     quizErrorAnthropicModel: 'Model Anthropic tidak tersedia. Pilih model lain atau update ANTHROPIC_MODEL.',
+    quizErrorDailyLimit: 'Kuota kuis hari ini sudah habis. Coba lagi besok.',
     quizErrorRateLimit: 'Terlalu banyak permintaan ke API. Tunggu sebentar lalu coba lagi.',
     quizErrorRateLimitRetry: 'Terlalu banyak permintaan. Coba lagi dalam {seconds} detik.',
     quizErrorTimeout: 'Permintaan quiz habis waktu. Coba lagi.',
@@ -307,6 +308,7 @@ export const TEXT = {
     quizErrorAnthropicAuth: 'Anthropic API key was rejected. Check the ANTHROPIC_API_KEY value in Vercel.',
     quizErrorAnthropicPermission: 'Anthropic API key does not have access to the selected model.',
     quizErrorAnthropicModel: 'Anthropic model is unavailable. Choose another model or update ANTHROPIC_MODEL.',
+    quizErrorDailyLimit: "Today's quiz limit has been reached. Try again tomorrow.",
     quizErrorRateLimit: 'Too many API requests. Wait a moment and try again.',
     quizErrorRateLimitRetry: 'Too many requests. Try again in {seconds} seconds.',
     quizErrorTimeout: 'Quiz request timed out. Please try again.',

@@ -3,9 +3,10 @@ import { Redis } from '@upstash/redis';
 
 export const MAX_REQUESTS = 10;
 export const WINDOW_SECONDS = 60;
-export const DAILY_LIMIT = Number(process.env.QUIZ_DAILY_LIMIT || 300);
+export const DAILY_LIMIT = Number(process.env.QUIZ_DAILY_LIMIT || 100);
 
 const WINDOW_MS = WINDOW_SECONDS * 1000;
+const DAY_MS = 86_400_000;
 
 export function createRateLimiter({
   limit = MAX_REQUESTS,
@@ -66,6 +67,10 @@ export function createRateLimiter({
 
 let backend = null;
 
+function secondsUntil(resetMs) {
+  return Math.max(1, Math.ceil((resetMs - Date.now()) / 1000));
+}
+
 function buildUpstashBackend(url, token) {
   const redis = new Redis({ url, token });
   const perIp = new Ratelimit({
@@ -83,24 +88,20 @@ function buildUpstashBackend(url, token) {
   return {
     kind: 'upstash',
     async check(identifier) {
-      const [ipResult, globalResult] = await Promise.all([
-        perIp.limit(identifier),
-        globalDaily.limit('global'),
-      ]);
-
-      const success = ipResult.success && globalResult.success;
-      const out = {
-        success,
-        limit: ipResult.limit,
-        remaining: Math.max(0, ipResult.remaining),
+      const result = await perIp.limit(identifier);
+      return {
+        success: result.success,
+        limit: result.limit,
+        remaining: Math.max(0, result.remaining),
+        retryAfter: result.success ? 0 : secondsUntil(result.reset),
       };
-
-      if (!success) {
-        const resetMs = !globalResult.success ? globalResult.reset : ipResult.reset;
-        out.retryAfter = Math.max(1, Math.ceil((resetMs - Date.now()) / 1000));
-        out.code = !globalResult.success ? 'daily_limit_exceeded' : 'rate_limited';
-      }
-      return out;
+    },
+    async checkDaily() {
+      const result = await globalDaily.limit('global');
+      return {
+        success: result.success,
+        retryAfter: result.success ? 0 : secondsUntil(result.reset),
+      };
     },
   };
 }
@@ -111,6 +112,7 @@ function buildMemoryBackend() {
   );
   const limiter = createRateLimiter({ limit: MAX_REQUESTS, windowMs: WINDOW_MS });
   limiter.start();
+  const daily = createRateLimiter({ limit: DAILY_LIMIT, windowMs: DAY_MS });
   return {
     kind: 'memory',
     async check(identifier) {
@@ -119,9 +121,12 @@ function buildMemoryBackend() {
         success: result.allowed,
         limit: result.limit,
         remaining: result.remaining,
-        retryAfter: result.allowed ? 0 : result.retryAfter,
-        code: result.allowed ? undefined : 'rate_limited',
+        retryAfter: result.retryAfter,
       };
+    },
+    async checkDaily() {
+      const result = daily.check('global');
+      return { success: result.allowed, retryAfter: result.retryAfter };
     },
   };
 }
@@ -140,4 +145,9 @@ export function isProductionWithoutUpstash() {
 
 export async function checkRateLimit(identifier) {
   return getBackend().check(identifier);
+}
+
+/** Spend one quiz from the shared daily quota. Call only right before a paid request. */
+export async function checkDailyLimit() {
+  return getBackend().checkDaily();
 }

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { LEVEL_LABEL_BY_VALUE, QUIZ_MODELS } from '../constants.js';
+import { DEFAULT_QUIZ_MODELS, LEVEL_LABEL_BY_VALUE, QUIZ_MODELS } from '../constants.js';
 import { isValidQuizCandidate } from '../utils.js';
 import { useFocusTrap } from '../hooks/useFocusTrap.js';
 import { useQuizState } from '../hooks/useQuizState.js';
@@ -63,7 +63,7 @@ export function QuizModal({
 
   const contentRef = useRef(null);
   const modalRef = useFocusTrap(true, { initialFocusRef: contentRef });
-  const [availableModels, setAvailableModels] = useState(QUIZ_MODELS);
+  const [availableModels, setAvailableModels] = useState(DEFAULT_QUIZ_MODELS);
 
   useEffect(() => {
     let cancelled = false;
@@ -81,6 +81,13 @@ export function QuizModal({
       .catch(() => {});
     return () => { cancelled = true; };
   }, []);
+
+  // A saved choice may no longer be offered by the server
+  useEffect(() => {
+    if (!availableModels.some((model) => model.value === quizModel)) {
+      onQuizModelChange?.(availableModels[0].value);
+    }
+  }, [availableModels, quizModel, onQuizModelChange]);
 
   const llmPayloadVocabCount = randomVocabDeck.reduce(
     (total, kanji) =>

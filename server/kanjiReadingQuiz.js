@@ -1,7 +1,7 @@
 import Anthropic from '@anthropic-ai/sdk';
 import { jsonSchemaOutputFormat } from '@anthropic-ai/sdk/helpers/json-schema';
 import { normalizeLanguage } from '../src/languages.js';
-import { DEFAULT_QUIZ_MODEL, QUIZ_MODELS, migrateQuizModelId } from '../src/quizModels.js';
+import { DEFAULT_QUIZ_MODEL, DEFAULT_QUIZ_MODELS, QUIZ_MODELS, migrateQuizModelId } from '../src/quizModels.js';
 import { sanitizeDeckWithServerData } from './vocabLookup.js';
 
 let anthropicClient;
@@ -9,14 +9,18 @@ let anthropicClient;
 export const SUPPORTED_MODELS = Object.freeze(QUIZ_MODELS.map(({ value }) => value));
 export const DEFAULT_MODEL = DEFAULT_QUIZ_MODEL;
 
-function getAllowedModels() {
+export function getAllowedModels() {
   const envList = process.env.ALLOWED_MODELS?.split(',')
     .map((item) => migrateQuizModelId(item.trim()))
     .filter(Boolean);
   if (envList?.length) {
     return SUPPORTED_MODELS.filter((model) => envList.includes(model));
   }
-  return SUPPORTED_MODELS;
+  // The owner's ANTHROPIC_MODEL counts as opting in to that model.
+  const envModel = migrateQuizModelId(process.env.ANTHROPIC_MODEL);
+  return SUPPORTED_MODELS.filter(
+    (model) => model === envModel || DEFAULT_QUIZ_MODELS.some(({ value }) => value === model),
+  );
 }
 
 export function resolveModel(requestedModel) {
@@ -39,6 +43,7 @@ const FIELD_LIMITS = {
   reading: 32,
   translation: 80,
   meaning: 40,
+  jlpt: 4,
 };
 const CHOICE_LABELS = ['A', 'B', 'C', 'D'];
 const FALLBACK_DISTRACTOR_READINGS = [
@@ -143,20 +148,20 @@ function normalizeDeck(deck) {
 
     return {
       kanji,
-      jlpt: asString(kanjiItem.jlpt),
+      jlpt: truncateField(kanjiItem.jlpt, FIELD_LIMITS.jlpt),
       meanings: Array.isArray(kanjiItem.meanings)
         ? kanjiItem.meanings.map((item) => truncateField(item, FIELD_LIMITS.meaning)).filter(Boolean).slice(0, 4)
         : [],
       kun_readings: Array.isArray(kanjiItem.kun_readings)
-        ? kanjiItem.kun_readings.map(asString).filter(Boolean).slice(0, 8)
+        ? kanjiItem.kun_readings.map((item) => truncateField(item, FIELD_LIMITS.reading)).filter(Boolean).slice(0, 8)
         : [],
       on_readings: Array.isArray(kanjiItem.on_readings)
-        ? kanjiItem.on_readings.map(asString).filter(Boolean).slice(0, 8)
+        ? kanjiItem.on_readings.map((item) => truncateField(item, FIELD_LIMITS.reading)).filter(Boolean).slice(0, 8)
         : [],
       vocab: Array.isArray(kanjiItem.vocab)
         ? kanjiItem.vocab
             .map((vocabItem) => ({
-              jlpt: asString(vocabItem.jlpt),
+              jlpt: truncateField(vocabItem.jlpt, FIELD_LIMITS.jlpt),
               word: truncateField(vocabItem.word, FIELD_LIMITS.word),
               reading: truncateField(vocabItem.reading, FIELD_LIMITS.reading),
               translation: truncateField(vocabItem.translation, FIELD_LIMITS.translation),
@@ -615,14 +620,18 @@ function mapParsedQuiz(parsed) {
   };
 }
 
+/** Keep only server-known vocabulary, so callers can reject bad decks before paying. */
+export function prepareQuizDeck(deck, explanationLanguage) {
+  return normalizeDeck(sanitizeDeckWithServerData(deck, explanationLanguage));
+}
+
 export async function generateKanjiReadingQuiz({
   deck,
   questionCount = 10,
   explanationLanguage = 'id',
   model,
 }) {
-  const trustedDeck = sanitizeDeckWithServerData(deck, explanationLanguage);
-  const safeDeck = normalizeDeck(trustedDeck);
+  const safeDeck = prepareQuizDeck(deck, explanationLanguage);
   const resolvedModel = resolveModel(model);
   const safeQuestionCount = Math.min(
     clampQuestionCount(questionCount),
@@ -644,7 +653,7 @@ export async function generateKanjiReadingQuiz({
   const requestParams = {
     model: resolvedModel,
     thinking: { type: thinking },
-    max_tokens: 16_000,
+    max_tokens: 8_000,
     system: [
       {
         type: 'text',
@@ -673,8 +682,9 @@ The short_explanation and sentence_translation fields must follow the requested 
     },
   };
 
-  // Load credentials after the local API has read .env.
-  anthropicClient ??= new Anthropic({ timeout: 60_000, maxRetries: 1 });
+  // Load credentials after the local API has read .env. A retry would be billed
+  // again and outlast the 60s function limit.
+  anthropicClient ??= new Anthropic({ timeout: 55_000, maxRetries: 0 });
   const message = await anthropicClient.messages.parse(requestParams);
 
   if (message.usage) {

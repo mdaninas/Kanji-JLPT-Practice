@@ -12,6 +12,14 @@ describe('resolveModel', () => {
     expect(resolveModel('unknown-model')).toBe('claude-sonnet-5-5');
   });
 
+  it('offers Opus only when the owner allows it', () => {
+    vi.stubEnv('ALLOWED_MODELS', undefined);
+    vi.stubEnv('ANTHROPIC_MODEL', undefined);
+    expect(resolveModel('claude-opus-5-5')).toBe('claude-sonnet-5-5');
+    vi.stubEnv('ALLOWED_MODELS', 'claude-sonnet-5-5,claude-opus-5-5');
+    expect(resolveModel('claude-opus-5-5')).toBe('claude-opus-5-5');
+  });
+
   it('upgrades each legacy model ID to the same family', () => {
     vi.stubEnv('ALLOWED_MODELS', undefined);
     vi.stubEnv('ANTHROPIC_MODEL', 'claude-opus-4-7');
@@ -62,7 +70,7 @@ describe('GET /api/health', () => {
     const body = await response.json();
     expect(body.ok).toBe(true);
     expect(Array.isArray(body.supportedModels)).toBe(true);
-    expect(body.supportedModels).toEqual(['claude-sonnet-5-5', 'claude-opus-5-5', 'claude-haiku-5-5']);
+    expect(body.supportedModels).toEqual(['claude-sonnet-5-5', 'claude-haiku-5-5']);
     expect(typeof body.model).toBe('string');
     expect(body).not.toHaveProperty('hasApiKey');
   });
@@ -74,6 +82,20 @@ describe('POST /api/generate-reading-quiz route', () => {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ deck: [] }),
+    });
+    expect(response.status).toBe(400);
+  });
+
+  it.each([
+    ['null body', null],
+    ['null deck item', { deck: [null] }],
+    ['null selection', { selections: [null] }],
+    ['unknown word', { deck: [{ kanji: '日', vocab: [{ word: '日X', reading: 'a' }] }] }],
+  ])('returns 400 for %s', async (_name, body) => {
+    const response = await app.request('/api/generate-reading-quiz', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body),
     });
     expect(response.status).toBe(400);
   });

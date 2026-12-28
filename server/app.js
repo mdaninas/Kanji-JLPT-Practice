@@ -18,13 +18,14 @@ import { normalizeLanguage } from '../src/languages.js';
 
 import {
   DEFAULT_MODEL,
-  SUPPORTED_MODELS,
   generateKanjiReadingQuiz,
+  getAllowedModels,
+  prepareQuizDeck,
   resolveModel,
 } from './kanjiReadingQuiz.js';
 import { loadLocalEnv } from './loadEnv.js';
 import { buildServerDeck } from './vocabLookup.js';
-import { checkRateLimit, isProductionWithoutUpstash } from './rateLimit.js';
+import { checkDailyLimit, checkRateLimit, isProductionWithoutUpstash } from './rateLimit.js';
 
 loadLocalEnv();
 
@@ -260,7 +261,7 @@ app.notFound((c) => c.json({ error: 'Not found.' }, 404));
 app.get('/api/health', (c) => {
   return c.json({
     ok: true,
-    supportedModels: SUPPORTED_MODELS,
+    supportedModels: getAllowedModels(),
     model: resolveModel(process.env.ANTHROPIC_MODEL) || DEFAULT_MODEL,
   });
 });
@@ -288,13 +289,18 @@ app.post('/api/generate-reading-quiz', async (c) => {
     return c.json({ error: 'Request body must be valid JSON.' }, 400);
   }
 
-  const explanationLanguage = normalizeLanguage(body.explanationLanguage);
-  let deck = body.deck;
-  if (Array.isArray(body.selections) && body.selections.length > 0) {
-    deck = buildServerDeck(body.selections, explanationLanguage);
+  const explanationLanguage = normalizeLanguage(body?.explanationLanguage);
+  let deck;
+  try {
+    deck = Array.isArray(body.selections) && body.selections.length > 0
+      ? buildServerDeck(body.selections, explanationLanguage)
+      : body.deck;
+    deck = prepareQuizDeck(deck, explanationLanguage);
+  } catch {
+    deck = [];
   }
-  if (!Array.isArray(deck) || deck.length === 0) {
-    return c.json({ error: 'deck must be a non-empty array.' }, 400);
+  if (deck.length === 0) {
+    return c.json({ error: 'deck must contain known kanji vocabulary.' }, 400);
   }
 
   if (!process.env.ANTHROPIC_API_KEY) {
@@ -309,6 +315,28 @@ app.post('/api/generate-reading-quiz', async (c) => {
     return c.json(
       { code: 'bot_verification_failed', error: 'Bot verification failed.' },
       403,
+    );
+  }
+
+  let daily;
+  try {
+    daily = await checkDailyLimit();
+  } catch (error) {
+    console.error(`[${requestId}] rate limit backend error`, error);
+    return c.json(
+      { code: 'rate_limit_unavailable', error: 'Rate limit service unavailable.' },
+      503,
+    );
+  }
+  if (!daily.success) {
+    c.header('Retry-After', String(daily.retryAfter));
+    return c.json(
+      {
+        code: 'daily_limit_exceeded',
+        error: 'The daily quiz limit has been reached.',
+        retryAfter: daily.retryAfter,
+      },
+      429,
     );
   }
 

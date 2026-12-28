@@ -18,9 +18,12 @@ self.addEventListener('install', (event) => {
 
 self.addEventListener('activate', (event) => {
   event.waitUntil(
-    caches.keys().then((names) =>
-      Promise.all(names.filter((name) => name !== CACHE_VERSION).map((name) => caches.delete(name))),
-    ).then(() => self.clients.matchAll()).then((clients) => {
+    caches.keys().then(async (names) => {
+      const oldCaches = names.filter((name) => name !== CACHE_VERSION);
+      await Promise.all(oldCaches.map((name) => caches.delete(name)));
+      // Without an older cache this is a first visit, not an update.
+      if (oldCaches.length === 0) return;
+      const clients = await self.clients.matchAll();
       clients.forEach((client) => client.postMessage({ type: 'APP_UPDATE_AVAILABLE' }));
     }),
   );

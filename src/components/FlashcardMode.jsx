@@ -48,9 +48,10 @@ export function FlashcardMode({ t, studySet, onClose, onRecordResult }) {
       if (e.key === 'Escape') { onClose(); return; }
       if (e.key === ' ' || e.key === 'Enter') {
         e.preventDefault();
-        if (!flipped) { setFlipped(true); return; }
         if (done) { handleRestart(); return; }
+        if (!flipped) { setFlipped(true); return; }
       }
+      if (done) return;
       if (flipped && (e.key === 'ArrowRight' || e.key === '2')) {
         e.preventDefault();
         handleAnswer(true);

@@ -113,6 +113,10 @@ describe('classifyQuizError', () => {
     expect(classifyQuizError(null, { code: 'body_too_large' })).toBe('quizError');
   });
 
+  it('separates the daily limit from the per-minute limit', () => {
+    expect(classifyQuizError(null, { code: 'daily_limit_exceeded', retryAfter: 60 }, 429)).toBe('quizErrorDailyLimit');
+  });
+
   it('returns quizErrorRateLimit when the server returns HTTP 429', () => {
     expect(classifyQuizError(null, { code: 'rate_limited', retryAfter: 60 }, 429)).toBe('quizErrorRateLimit');
   });

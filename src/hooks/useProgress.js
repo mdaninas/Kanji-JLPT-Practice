@@ -60,14 +60,15 @@ function isWeak(entry) {
 function applySessionResult(entry, sessionCorrect, sessionTotal, now = Date.now()) {
   const base = entry || defaultEntry();
   const due = isDue(base, now);
-  let level = base.level;
+  let { level, nextReview } = base;
 
-  if (sessionTotal > 0 && due) {
-    if (sessionCorrect === sessionTotal) {
-      level = Math.min(level + 1, SRS_INTERVALS_DAYS.length - 1);
-    } else if (sessionCorrect < sessionTotal) {
-      level = 0;
-    }
+  // A miss always restarts the card; an early correct answer keeps its schedule.
+  if (sessionCorrect < sessionTotal) {
+    level = 0;
+    nextReview = nextReviewTime(level);
+  } else if (sessionTotal > 0 && due) {
+    level = Math.min(level + 1, SRS_INTERVALS_DAYS.length - 1);
+    nextReview = nextReviewTime(level);
   }
 
   return {
@@ -75,7 +76,7 @@ function applySessionResult(entry, sessionCorrect, sessionTotal, now = Date.now(
     correct: base.correct + sessionCorrect,
     incorrect: base.incorrect + (sessionTotal - sessionCorrect),
     lastSeen: now,
-    nextReview: nextReviewTime(level),
+    nextReview,
   };
 }
 

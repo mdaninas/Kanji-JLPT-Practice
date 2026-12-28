@@ -101,6 +101,23 @@ describe('useProgress', () => {
 
     expect(result.current.progress['日'].level).toBe(2);
     expect(result.current.progress['日'].correct).toBe(5);
+    expect(result.current.progress['日'].nextReview).toBe(future);
+  });
+
+  it('resets level on a wrong answer before the review is due', () => {
+    const { result } = renderHook(() => useProgress());
+
+    act(() => {
+      result.current.replaceProgress({
+        日: { level: 3, correct: 4, incorrect: 0, nextReview: Date.now() + 86_400_000 },
+      });
+    });
+    act(() => {
+      result.current.recordResult('日', false);
+    });
+
+    expect(result.current.progress['日'].level).toBe(0);
+    expect(result.current.getDueKanji(['日'])).toEqual(['日']);
   });
 
   it('syncs progress when another tab updates localStorage', () => {

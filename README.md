@@ -98,13 +98,13 @@ Saved selections and environment settings that use a previous ID resolve to the 
 | --- | --- | --- |
 | `ANTHROPIC_API_KEY` | — | Required for quiz generation |
 | `ANTHROPIC_MODEL` | `claude-sonnet-5-5` | Default model for API requests without a model selection |
-| `ALLOWED_MODELS` | All supported models | Comma-separated list of models the API can select |
+| `ALLOWED_MODELS` | Sonnet and Haiku | Comma-separated list of models the API can select |
 | `APP_ORIGIN` | `http://127.0.0.1:5173` | Allowed origin for cross-origin requests |
 | `HOST` | `127.0.0.1` | Local API host |
 | `PORT` | `8787` | Local API port |
 | `UPSTASH_REDIS_REST_URL` | — | Redis URL required for Vercel quiz rate limiting |
 | `UPSTASH_REDIS_REST_TOKEN` | — | Redis token required for Vercel quiz rate limiting |
-| `QUIZ_DAILY_LIMIT` | `300` | Global daily quiz request limit when using Upstash |
+| `QUIZ_DAILY_LIMIT` | `100` | Quizzes per day across all visitors; rejected requests do not count |
 
 The quiz API allows 10 requests per minute per IP. Local development uses an in-memory limiter when Upstash credentials are omitted.
 

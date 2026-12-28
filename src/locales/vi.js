@@ -34,6 +34,7 @@ export default {
   quizErrorAnthropicAuth: 'Anthropic đã từ chối khóa API. Hãy kiểm tra ANTHROPIC_API_KEY.',
   quizErrorAnthropicPermission: 'Khóa API không có quyền truy cập mô hình đã chọn.',
   quizErrorAnthropicModel: 'Mô hình đã chọn không khả dụng. Hãy chọn mô hình khác hoặc đổi ANTHROPIC_MODEL.',
+  quizErrorDailyLimit: 'Đã hết lượt tạo quiz hôm nay. Hãy thử lại vào ngày mai.',
   quizErrorRateLimit: 'Có quá nhiều yêu cầu API. Vui lòng đợi một lát rồi thử lại.',
   quizErrorRateLimitRetry: 'Có quá nhiều yêu cầu. Hãy thử lại sau {seconds} giây.',
   quizErrorTimeout: 'Yêu cầu đã hết thời gian chờ. Vui lòng thử lại.',
